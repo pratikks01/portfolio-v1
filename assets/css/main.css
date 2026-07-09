@@ -17,6 +17,10 @@
   scroll-behavior: smooth;
 }
 
+strong, b {
+  font-weight: 700;
+}
+
 body {
   background-color: var(--color-bg);
 }

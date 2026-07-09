@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Pratik Shastrakar",
-    "title": "Associate @ Morgan Stanley",
+    "title": "Technology Associate @ Morgan Stanley",
     "bio": "SRE with passion for DevOps and Cloud, based in Mumbai, India.",
     "location": "Mumbai, Maharashtra, India",
     "email": "pshastrakar4@gmail.com",
@@ -157,20 +157,19 @@
       "id": "morgan-stanley",
       "company": "Morgan Stanley",
       "companyUrl": "https://www.morganstanley.com/",
-      "position": "Associate - Site Reliability Engineering",
-      "location": "Mumbai, Maharashtra, India",
+      "position": "Technology Associate, Production Engineering",
+      "location": "Mumbai, MH",
       "locationType": "Mumbai",
       "startMonth": 1,
       "startYear": 2024,
       "endMonth": null,
       "endYear": null,
       "details": [
-        "Engineered automated release workflows and reliability frameworks for Tier-1 PnL Reporting applications.",
-        "Scaled infrastructure using Infrastructure as Code (IaC) and GitOps principles, enabling faster environment provisioning and consistent configuration management.",
-        "Implemented end-to-end CI/CD pipelines with integrated security scanning and automated unit testing, reducing deployment failures and improving lead time for changes.",
-        "Designed self-service observability dashboards (Grafana, Splunk), empowering developers with real-time insights and reducing Mean Time to Resolution (MTTR) by 2 hours.",
-        "Automated complex operational tasks and data pipelines using Python and Shell, eliminating manual toil and increasing team productivity by 40%.",
-        "Facilitated collaboration between Dev and Ops teams to drive incident post-mortems and proactive capacity planning for peak financial reporting periods. (Quarter end and Year end earning release cycles.)"
+        "Designed and built <strong>TCM Review Companion</strong>, an AI-assisted tool that analyzes production change tickets, linked work items, approvals, deployment/rollback details, and related code changes to generate a structured risk/gap summary – helping teams prepare for change reviews and make faster, evidence-based go/no-go decisions.",
+        "Led adoption of AI-assisted development tooling within the team – introduced and trained team members on <strong>Claude Code and GitHub Copilot</strong>, including prompting practices, <strong>MCP</strong> integrations, and custom AI skills/agents, improving productivity on code review and investigation tasks.",
+        "Built and maintained multi-source observability dashboards in <strong>Grafana</strong>, integrating <strong>Prometheus, Loki</strong>, direct database queries, and custom canvas panels to unify monitoring across application, batch, and infrastructure layers.",
+        "Designed and built Python and Shell automation scripts that eliminated recurring manual operational tasks, reducing manual effort by an estimated <strong>30%</strong>.",
+        "Diagnosed and resolved production incidents across Tier-1 PnL reporting applications – performing root-cause investigation via Code, SQL across <strong>Sybase, DB2, and Snowflake</strong> – under strict SLA and uptime requirements."
       ]
     },
     {

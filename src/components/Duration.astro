@@ -1,0 +1,50 @@
+---
+import { formatDuration } from "../lib/content";
+
+interface Props {
+  startMonth: string | number;
+  startYear: string | number;
+  endMonth?: string | number | null;
+  endYear?: string | number | null;
+  gapMonths?: number;
+}
+
+const { startMonth, startYear, endMonth, endYear, gapMonths = 0 } = Astro.props;
+const now = new Date();
+const ongoing = endMonth == null || endYear == null;
+const duration = formatDuration(
+  Number(startMonth),
+  Number(startYear),
+  ongoing ? now.getMonth() + 1 : Number(endMonth),
+  ongoing ? now.getFullYear() : Number(endYear),
+  gapMonths,
+);
+---
+
+<span
+  class="duration"
+  data-duration={ongoing ? "" : undefined}
+  data-start-month={startMonth}
+  data-start-year={startYear}
+  data-gap-months={gapMonths}
+>
+  {duration}
+</span>
+
+<script>
+  import { formatDuration } from "../lib/content";
+
+  const now = new Date();
+  document
+    .querySelectorAll<HTMLElement>("[data-duration]")
+    .forEach((element) => {
+      const { startMonth, startYear, gapMonths } = element.dataset;
+      element.textContent = formatDuration(
+        Number(startMonth),
+        Number(startYear),
+        now.getMonth() + 1,
+        now.getFullYear(),
+        Number(gapMonths),
+      );
+    });
+</script>

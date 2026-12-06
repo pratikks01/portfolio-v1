@@ -1,0 +1,47 @@
+---
+import type { Education } from "../../content/site";
+import RichText from "../../components/RichText.astro";
+import TimelineCard from "./TimelineCard.astro";
+
+interface Props {
+  entry: Education;
+}
+const { entry } = Astro.props;
+const { achievements = [], coursework = [] } = entry.details;
+---
+
+<TimelineCard
+  expandable={achievements.length > 0 || coursework.length > 0}
+  detailsLabel="Education details"
+>
+  <Fragment slot="heading">
+    <h3>{entry.degree}</h3>
+    <p class="education-institution">{entry.institution}</p>
+    <p class="about-meta">
+      {entry.startDate} – {entry.endDate}
+      {entry.cgpa !== "-" && ` · CGPA ${entry.cgpa}`}
+    </p>
+  </Fragment>
+  {achievements.length > 0 && (
+    <>
+      <h4>Achievements</h4>
+      <ul class="detail-list">
+        {achievements.map((item) => (
+          <li>
+            <RichText text={item} />
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+  {coursework.length > 0 && (
+    <>
+      <h4>Relevant coursework</h4>
+      <ul class="detail-list">
+        {coursework.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </>
+  )}
+</TimelineCard>

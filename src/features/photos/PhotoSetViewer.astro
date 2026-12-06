@@ -1,0 +1,72 @@
+---
+import type { PhotoSet } from "./gallery";
+import { photoUrl } from "./media";
+
+interface Props {
+  set: PhotoSet;
+}
+const { set } = Astro.props;
+const multiple = set.photos.length > 1;
+---
+
+<dialog
+  class="photo-dialog"
+  id={`photo-set-${set.id}`}
+  aria-labelledby={`photo-title-${set.id}`}
+>
+  <div class="photo-toolbar">
+    {multiple && (
+      <p class="photo-position" data-photo-position aria-live="polite"></p>
+    )}
+    <form method="dialog" class="photo-close">
+      <button autofocus aria-label="Close photo">
+        ×
+      </button>
+    </form>
+  </div>
+  <div class="photo-panel">
+    <div class="photo-stage">
+      <div class="photo-view" data-photo-view>
+        {set.photos.map((photo, index) => (
+          <img
+            alt={photo.label}
+            width={photo.width}
+            height={photo.height}
+            data-photo-slide
+            data-src={photoUrl(photo.id, "full")}
+            hidden={index !== 0}
+            draggable="false"
+          />
+        ))}
+      </div>
+      {multiple && (
+        <div class="photo-controls">
+          <button type="button" data-photo-prev aria-label="Previous photo">
+            ←
+          </button>
+          <button type="button" data-photo-next aria-label="Next photo">
+            →
+          </button>
+        </div>
+      )}
+    </div>
+    <div class="photo-info">
+      <h2 id={`photo-title-${set.id}`}>{set.label}</h2>
+      {set.caption && <p class="photo-caption">{set.caption}</p>}
+      {set.photos.map((photo, index) => (
+        <div data-photo-details hidden={index !== 0}>
+          {photo.details.length > 0 && (
+            <dl>
+              {photo.details.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</dialog>

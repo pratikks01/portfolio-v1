@@ -1,0 +1,66 @@
+{
+  "order": 0,
+  "id": "EKS-pipeline",
+  "title": "Automated Deployment & Full-Stack Observability",
+  "image": "/assets/images/projects/EKS_Proj.jpeg",
+  "thumbnail": "/assets/images/projects/eks-observability-thumbnail.webp",
+  "description": "Deployed a containerized multiservice application on Amazon EKS using Terraform and Argo CD. Used OpenTelemetry to collect telemetry, Grafana to track service-level indicators and objectives, and Jaeger to trace requests across services.",
+  "skills": [
+    "AWS EKS",
+    "Docker",
+    "Terraform",
+    "Argo CD",
+    "Kubernetes",
+    "OpenTelemetry",
+    "Grafana"
+  ],
+  "links": {
+    "github": "https://github.com/pratikks01/microservice-devops-demo"
+  },
+  "showOnHome": true,
+  "caseStudy": {
+    "slug": "eks-observability",
+    "title": "Tracing a product request on Amazon EKS",
+    "summary": "A deployment and observability case study using Terraform, Argo CD, OpenTelemetry, Grafana, and Jaeger.",
+    "imageAlt": "Architecture diagram showing the GitOps path to EKS application pods and the observability stack with OpenTelemetry, Grafana, and Jaeger.",
+    "imageCaption": "Terraform provisions infrastructure, Argo CD reconciles Kubernetes workloads from Git, and OpenTelemetry collects application telemetry.",
+    "socialImage": "/assets/images/social/eks-observability.png",
+    "socialImageAlt": "Tracing a product request on Amazon EKS, by Pratik Shastrakar",
+    "sections": [
+      {
+        "title": "Deployment",
+        "paragraphs": [
+          "I used the OpenTelemetry Demo storefront as the application workload. Terraform provisioned the AWS infrastructure, and Argo CD reconciled the Kubernetes deployment from Git. That gave the infrastructure and application changes distinct paths to review.",
+          "OpenTelemetry collected telemetry from the deployed services. Grafana provided a view of service health and trends, and Jaeger let me inspect individual requests across service boundaries."
+        ]
+      },
+      {
+        "title": "Follow a product request",
+        "paragraphs": [
+          "A product page requests details from the frontend API. The frontend calls the product catalog over gRPC and then converts the price for the selected currency. In Jaeger, the frontend span gives the request context, and the downstream spans show where the request spent time or hit an error."
+        ]
+      },
+      {
+        "title": "Investigate a catalog error",
+        "paragraphs": [
+          "The demo includes a controlled failure scenario. With the productCatalogFailure flag enabled, a request for one specific product fails in the catalog service. A trace for that request can connect the storefront error to the catalog call. Compare it with a successful request to see where the two paths diverge.",
+          "Grafana’s span metrics dashboard provides the aggregate view. Use it to check whether errors are concentrated in the catalog service, then use Jaeger to inspect a single request."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Product catalog implementation",
+        "url": "https://github.com/pratikks01/microservice-devops-demo/blob/main/src/product-catalog/main.go"
+      },
+      {
+        "label": "Demo failure flags",
+        "url": "https://github.com/pratikks01/microservice-devops-demo/blob/main/kubernetes/flagd/cm.yaml"
+      },
+      {
+        "label": "Grafana span metrics dashboard",
+        "url": "https://github.com/pratikks01/microservice-devops-demo/blob/main/src/grafana/provisioning/dashboards/demo/spanmetrics-dashboard.json"
+      }
+    ]
+  }
+}

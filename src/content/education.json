@@ -1,0 +1,69 @@
+[
+  {
+    "institution": "Birla Institute of Technology and Science, Pilani",
+    "degree": "MTech in Cloud Computing",
+    "startDate": "July 2026",
+    "endDate": "July 2028",
+    "cgpa": "-",
+    "details": {
+      "achievements": [],
+      "coursework": [
+        "Cloud Computing",
+        "DevOps for Cloud",
+        "API-based Cloud Native Solutions",
+        "AI Workloads on the Cloud",
+        "Platform Engineering",
+        "Distributed Computing",
+        "Big Data Systems",
+        "Secure AIOps for Cloud Management"
+      ]
+    }
+  },
+  {
+    "institution": "Shri Ramdeobaba College of Engineering and Management, Nagpur",
+    "degree": "Bachelor’s degree in Electronics Engineering",
+    "startDate": "Dec 2020",
+    "endDate": "June 2023",
+    "cgpa": "8.76/10",
+    "details": {
+      "achievements": [
+        "Won the best paper award at Entrix 2021 after presenting at Cardiff Metropolitan University in the UK.",
+        "Presented my final-year project at PEIS 2023 at NIT Delhi. The paper was published in a Springer book series."
+      ],
+      "coursework": [
+        "Data Structures & Algorithms",
+        "Computer Architecture & Organization",
+        "Database Management Systems",
+        "Object-Oriented Programming and Analysis",
+        "Computer Networks",
+        "Optical, Wireless Communication"
+      ]
+    }
+  },
+  {
+    "institution": "Government Polytechnic, Nagpur",
+    "degree": "Diploma in Electronics & Telecommunication Engineering",
+    "startDate": "Aug 2017",
+    "endDate": "Nov 2020",
+    "cgpa": "8.66/10",
+    "details": {
+      "achievements": [
+        "Won the best paper award at Entrix 2021 after presenting at Cardiff Metropolitan University in the UK, with participants from 10 colleges worldwide."
+      ],
+      "coursework": [
+        "Electronics Engineering",
+        "Power Electronics",
+        "Computer Networks",
+        "Optical, Wireless Communication"
+      ]
+    }
+  },
+  {
+    "institution": "Sri Guru Harkrishan Public School, Nagpur",
+    "degree": "Senior Secondary Education",
+    "startDate": "May 2016",
+    "endDate": "June 2017",
+    "cgpa": "9.2/10",
+    "details": {}
+  }
+]

@@ -1,0 +1,108 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../features/projects/ProjectCard.astro";
+import { profile } from "../content/site";
+import { getProjects } from "../features/projects/projects";
+import { safeUrl } from "../lib/content";
+const projects = await getProjects();
+---
+
+<Layout
+  title="Projects ~ Pratik Shastrakar"
+  description="Here is a showcase of the projects I have worked on with languages and tools including HTML, CSS, JavaScript, React, Python, Amazon Web Services."
+  canonicalPath="/projects"
+  styles={["projects"]}
+>
+  <main class="main-container project-section">
+    <section class="projects">
+      <div class="projects-header">
+        <div>
+          <div class="page-title">
+            <img src="/assets/images/icons/coding.svg" alt="" />
+            <h1>
+              pratik.<span class="accent">projects</span>
+            </h1>
+          </div>
+          <p>
+            Personal projects in cloud infrastructure, observability,
+            automation, and web development.
+          </p>
+        </div>
+        <a class="hyperlink" href={safeUrl(profile.githubUrl)}>
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          View GitHub profile
+        </a>
+      </div>
+      <div class="project-search" data-project-search hidden>
+        <div role="search" aria-labelledby="project-search-label">
+          <label id="project-search-label" for="project-search">
+            Search projects
+          </label>
+          <div class="project-search-field">
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Try Kubernetes or React"
+              autocomplete="off"
+              aria-controls="project-results"
+            />
+            <button type="button" data-clear-search hidden>
+              Clear
+            </button>
+          </div>
+        </div>
+        <p class="project-search-status" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="project-cards-container" id="project-results">
+        {projects.map((project) => (
+          <ProjectCard {project} />
+        ))}
+      </div>
+      <p class="project-search-empty" data-project-empty hidden>
+        No projects match your search. Try a different name or technology.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const search = document.querySelector<HTMLElement>("[data-project-search]");
+  const input = search?.querySelector<HTMLInputElement>("input");
+  const clear = search?.querySelector<HTMLButtonElement>("[data-clear-search]");
+  const status = search?.querySelector<HTMLElement>("[role=status]");
+  const empty = document.querySelector<HTMLElement>("[data-project-empty]");
+  if (search && input && clear && status && empty) {
+    const projects = Array.from(
+      document.querySelectorAll<HTMLElement>("#project-results .project-card"),
+      (card) => ({
+        card,
+        text: (card.textContent ?? "").toLowerCase().replace(/\s+/g, " "),
+      }),
+    );
+
+    const render = () => {
+      const query = input.value.trim().toLowerCase();
+      const terms = query ? query.split(/\s+/) : [];
+      let visible = 0;
+      for (const { card, text } of projects) {
+        const match = terms.every((term) => text.includes(term));
+        card.hidden = !match;
+        if (match) visible++;
+      }
+      clear.hidden = input.value.length === 0;
+      empty.hidden = !query || visible > 0;
+      status.textContent = query
+        ? `${visible} of ${projects.length} projects`
+        : `${projects.length} ${projects.length === 1 ? "project" : "projects"}`;
+    };
+
+    input.addEventListener("input", render);
+    clear.addEventListener("click", () => {
+      input.value = "";
+      render();
+      input.focus();
+    });
+    render();
+    search.hidden = false;
+  }
+</script>

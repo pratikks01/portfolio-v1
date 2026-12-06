@@ -1,0 +1,53 @@
+{
+  "order": 4,
+  "id": "portfolio-v1",
+  "title": "Personal Portfolio Website",
+  "image": "/assets/images/projects/portfolio-v1.png",
+  "thumbnail": "/assets/images/projects/portfolio-v1-thumbnail.webp",
+  "description": "A responsive portfolio built with React-Bootstrap and custom CSS. It includes an animated homepage, a project archive, and a downloadable résumé.",
+  "skills": ["React", "Bootstrap", "particles.js", "Netlify"],
+  "links": {
+    "demo": "https://pratikportfolio-v1.netlify.app/",
+    "github": "https://github.com/pratikks01/pratik-s-portfolio"
+  },
+  "showOnHome": false,
+  "caseStudy": {
+    "slug": "portfolio-v1",
+    "title": "Building my React portfolio",
+    "summary": "A responsive personal site with dedicated pages for projects, professional background, and a downloadable résumé.",
+    "imageAlt": "Screenshot of the earlier React portfolio.",
+    "imageCaption": "The React version of the portfolio, which preceded the current Astro site.",
+    "socialImage": "/assets/images/social/portfolio-v1.png",
+    "socialImageAlt": "Building my React portfolio, by Pratik Shastrakar",
+    "sections": [
+      {
+        "title": "Organize around visitor needs",
+        "paragraphs": [
+          "The home page introduces the portfolio and links to social profiles. Projects has short descriptions and source links, while About and Résumé give visitors a place to explore experience and download the résumé."
+        ]
+      },
+      {
+        "title": "Build the visual system",
+        "paragraphs": [
+          "React, Bootstrap, and custom CSS provide the page layouts. Particle animations add motion, and the responsive layout keeps the same pages usable on smaller screens."
+        ]
+      },
+      {
+        "title": "Follow a visitor’s path",
+        "paragraphs": [
+          "Start on the homepage, open a project, and return to the résumé page to find the download. Repeat on a narrow screen to check how the navigation and page content fit."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Original project walkthrough",
+        "url": "https://github.com/pratikks01/pratik-s-portfolio/blob/main/README.md"
+      },
+      {
+        "label": "React source",
+        "url": "https://github.com/pratikks01/pratik-s-portfolio/tree/main/src"
+      }
+    ]
+  }
+}

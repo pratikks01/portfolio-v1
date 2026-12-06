@@ -1,0 +1,52 @@
+{
+  "order": 3,
+  "id": "mern-chat-app",
+  "title": "MERN Chat App",
+  "image": "/assets/images/projects/ps-messengerHome.png",
+  "thumbnail": "/assets/images/projects/mern-chat-app-thumbnail.webp",
+  "description": "A MERN messaging app for one-on-one and group conversations. Socket.IO delivers messages in real time.",
+  "skills": ["MERN Stack", "Socket.IO"],
+  "links": {
+    "github": "https://github.com/pratikks01/ps-messenger"
+  },
+  "showOnHome": false,
+  "caseStudy": {
+    "slug": "mern-chat-app",
+    "title": "Real-time chat with MERN and Socket.IO",
+    "summary": "A messaging app for direct and group conversations, with live updates through Socket.IO.",
+    "imageAlt": "The PS Messenger application interface.",
+    "imageCaption": "PS Messenger brings direct and group conversations into one interface.",
+    "socialImage": "/assets/images/social/mern-chat-app.png",
+    "socialImageAlt": "Real-time chat with MERN and Socket.IO, by Pratik Shastrakar",
+    "sections": [
+      {
+        "title": "Build the conversation interface",
+        "paragraphs": [
+          "The React frontend presents direct and group conversations. The backend uses Node.js and Express, with MongoDB as the database in the MERN stack."
+        ]
+      },
+      {
+        "title": "Deliver live updates",
+        "paragraphs": [
+          "Socket.IO handles live updates while a conversation is open. The interface can display new activity as it arrives, which keeps the exchange moving without a manual refresh."
+        ]
+      },
+      {
+        "title": "Walk through a conversation",
+        "paragraphs": [
+          "Open the same conversation in two sessions and send a message from one. Check that it appears in the other session, then repeat the same check in a group conversation."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "React frontend",
+        "url": "https://github.com/pratikks01/ps-messenger/tree/main/frontend"
+      },
+      {
+        "label": "Backend source",
+        "url": "https://github.com/pratikks01/ps-messenger/tree/main/backend"
+      }
+    ]
+  }
+}

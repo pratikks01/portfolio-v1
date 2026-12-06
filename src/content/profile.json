@@ -1,0 +1,25 @@
+{
+  "name": "Pratik Shastrakar",
+  "focus": "DevOps & Site Reliability Engineering",
+  "bio": "I work on infrastructure automation, CI/CD, and observability for financial systems.",
+  "location": "Mumbai, Maharashtra",
+  "email": "pshastrakar4@gmail.com",
+  "resumeLink": "/resume.html",
+  "profileImage": "/assets/images/ps.png",
+  "workStartMonth": 8,
+  "workStartYear": 2023,
+  "gapMonths": 2,
+  "role": "Technology Associate",
+  "shortRole": "Associate",
+  "employer": "Morgan Stanley",
+  "employerUrl": "https://www.morganstanley.com/",
+  "hobbies": ["photography", "coding", "space/aviation"],
+  "languages": ["english", "hindi", "marathi"],
+  "photographyUrl": "https://instagram.com/picbypratik",
+  "githubUrl": "https://github.com/pratikks01",
+  "about": [
+    "I’ve worked with computers for most of my life, starting out as the go-to person for tech support among friends and family.",
+    "I’m a Technology Associate at Morgan Stanley, where I focus on infrastructure automation, observability, and CI/CD for high-volume back-office financial platforms.",
+    "I love photography, especially photographing birds and the places I visit."
+  ]
+}

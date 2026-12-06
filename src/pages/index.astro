@@ -1,0 +1,146 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../features/projects/ProjectCard.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import Duration from "../components/Duration.astro";
+import { profile } from "../content/site";
+import { getProjects } from "../features/projects/projects";
+import { caseStudyPath, safeUrl } from "../lib/content";
+
+const featuredProjects = (await getProjects()).filter(
+  (project) => project.showOnHome,
+);
+const featuredCaseStudy = featuredProjects.find(
+  (project) => project.id === "EKS-pipeline",
+)?.caseStudy;
+---
+
+<Layout
+  title={profile.name}
+  description={`${profile.name} — ${profile.focus}. ${profile.bio}`}
+  canonicalPath="/"
+  socialImage={{
+    path: "/assets/images/social/home.png",
+    alt: `${profile.name} — Cloud, DevOps & Observability`,
+    width: 1200,
+    height: 630,
+  }}
+  styles={["home", "projects"]}
+>
+  <main class="main-container home-section">
+    <section id="home" class="home-hero" aria-labelledby="home-title">
+      <div class="home-intro">
+        <h1 id="home-title">
+          Hi, I’m <span>{profile.name}</span>
+        </h1>
+        <p class="home-focus">{profile.focus}</p>
+        <p class="home-bio">{profile.bio}</p>
+        <p class="home-role">
+          {profile.role} at{" "}
+          <a href={safeUrl(profile.employerUrl)}>{profile.employer}</a>
+        </p>
+        <ul class="home-meta" aria-label="Location and experience">
+          <li>{profile.location}</li>
+          <li>
+            <Duration
+              startMonth={profile.workStartMonth}
+              startYear={profile.workStartYear}
+              gapMonths={profile.gapMonths}
+            />{" "}
+            of experience
+          </li>
+        </ul>
+        <div class="hero-actions">
+          {featuredCaseStudy && (
+            <a
+              class="home-button home-button-primary"
+              href={caseStudyPath(featuredCaseStudy.slug)}
+            >
+              View EKS case study <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          <a
+            class="home-button home-button-secondary"
+            href={safeUrl(profile.resumeLink)}
+          >
+            View résumé
+          </a>
+        </div>
+        <ul class="home-socials" aria-label="Social links">
+          <SocialLinks compact />
+        </ul>
+      </div>
+      <div class="home-portrait">
+        <img
+          src={safeUrl(profile.profileImage)}
+          alt="Illustrated portrait of Pratik Shastrakar by Shantanu Amle"
+          width="500"
+          height="500"
+          fetchpriority="high"
+        />
+      </div>
+    </section>
+    {featuredProjects.length > 0 && (
+      <section
+        class="projects home-projects"
+        id="select-projects"
+        aria-labelledby="featured-projects-title"
+      >
+        <div class="projects-header">
+          <h2 id="featured-projects-title">Featured projects</h2>
+          <a class="hyperlink" href="/projects.html">
+            View all projects <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="project-cards-container">
+          {featuredProjects.map((project) => (
+            <ProjectCard {project} />
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</Layout>
+
+<script>
+  const portrait = document.querySelector<HTMLElement>(".home-portrait");
+  const motion = matchMedia(
+    "(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+
+  if (portrait) {
+    const frame = portrait;
+    let pendingFrame = 0;
+
+    function reset() {
+      cancelAnimationFrame(pendingFrame);
+      frame.style.removeProperty("--portrait-x");
+      frame.style.removeProperty("--portrait-y");
+      frame.style.removeProperty("--portrait-tilt");
+    }
+
+    frame.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || !motion.matches) return;
+
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame = requestAnimationFrame(() => {
+        const bounds = frame.getBoundingClientRect();
+        const x = Math.max(
+          -1,
+          Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1),
+        );
+        const y = Math.max(
+          -1,
+          Math.min(1, ((event.clientY - bounds.top) / bounds.height) * 2 - 1),
+        );
+        frame.style.setProperty("--portrait-x", `${x * 10}px`);
+        frame.style.setProperty("--portrait-y", `${y * 10}px`);
+        frame.style.setProperty("--portrait-tilt", `${x * 3}deg`);
+      });
+    });
+
+    frame.addEventListener("pointerleave", reset);
+    frame.addEventListener("pointercancel", reset);
+    motion.addEventListener("change", reset);
+  }
+</script>

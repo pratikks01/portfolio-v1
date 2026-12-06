@@ -1,0 +1,233 @@
+[
+  {
+    "title": "Cloud & infrastructure",
+    "description": "Provision cloud infrastructure, deploy containerized services on Kubernetes, and build event-driven workflows.",
+    "tools": [
+      {
+        "name": "AWS",
+        "icon": "/assets/images/icons/aws.svg"
+      },
+      {
+        "name": "Kubernetes",
+        "icon": "/assets/images/icons/kubernetes.svg"
+      },
+      {
+        "name": "Terraform",
+        "icon": "/assets/images/icons/terraform.svg"
+      },
+      {
+        "name": "Docker",
+        "icon": "/assets/images/icons/docker.svg"
+      },
+      {
+        "name": "Amazon EKS"
+      },
+      {
+        "name": "IAM"
+      },
+      {
+        "name": "VPC"
+      },
+      {
+        "name": "EC2"
+      },
+      {
+        "name": "Azure",
+        "icon": "/assets/images/icons/azure.svg"
+      },
+      {
+        "name": "Amazon S3"
+      },
+      {
+        "name": "AWS Lambda"
+      },
+      {
+        "name": "Amazon SNS"
+      },
+      {
+        "name": "Azure Static Web Apps"
+      },
+      {
+        "name": "Azure Blob Storage"
+      },
+      {
+        "name": "Azure RBAC"
+      }
+    ],
+    "project": {
+      "label": "Explore the EKS case study",
+      "href": "/projects/eks-observability.html"
+    }
+  },
+  {
+    "title": "Observability & reliability",
+    "description": "Instrument services, trace requests across dependencies, and monitor service health and SLOs.",
+    "tools": [
+      {
+        "name": "OpenTelemetry",
+        "icon": "/assets/images/icons/opentelemetry.svg"
+      },
+      {
+        "name": "Grafana",
+        "icon": "/assets/images/icons/grafana.svg"
+      },
+      {
+        "name": "Prometheus",
+        "icon": "/assets/images/icons/prometheus.svg"
+      },
+      {
+        "name": "Jaeger",
+        "icon": "/assets/images/icons/jaeger.svg"
+      },
+      {
+        "name": "Loki"
+      },
+      {
+        "name": "Splunk",
+        "icon": "/assets/images/icons/splunk.svg"
+      },
+      {
+        "name": "PagerDuty",
+        "icon": "/assets/images/icons/pagerduty.svg"
+      },
+      {
+        "name": "ServiceNow"
+      }
+    ],
+    "project": {
+      "label": "Explore distributed tracing",
+      "href": "/projects/eks-observability.html"
+    }
+  },
+  {
+    "title": "CI/CD & GitOps",
+    "description": "Automate builds and deployments, publish container images, and reconcile Kubernetes configuration from Git.",
+    "tools": [
+      {
+        "name": "Jenkins",
+        "icon": "/assets/images/icons/jenkins.svg"
+      },
+      {
+        "name": "Argo CD",
+        "icon": "/assets/images/icons/argo.svg"
+      },
+      {
+        "name": "GitHub Actions",
+        "icon": "/assets/images/icons/githubactions.svg"
+      },
+      {
+        "name": "Git",
+        "icon": "/assets/images/icons/git.svg"
+      },
+      {
+        "name": "GitHub",
+        "icon": "/assets/images/icons/github.svg"
+      },
+      {
+        "name": "Helm",
+        "icon": "/assets/images/icons/helm.svg"
+      },
+      {
+        "name": "SonarQube",
+        "icon": "/assets/images/icons/sonarqubeserver.svg"
+      },
+      {
+        "name": "Maven",
+        "icon": "/assets/images/icons/apachemaven.svg"
+      },
+      {
+        "name": "Docker Compose",
+        "icon": "/assets/images/icons/docker.svg"
+      },
+      {
+        "name": "Docker Buildx",
+        "icon": "/assets/images/icons/docker.svg"
+      },
+      {
+        "name": "GitHub Container Registry (GHCR)",
+        "icon": "/assets/images/icons/github.svg"
+      },
+      {
+        "name": "GitHub Pages",
+        "icon": "/assets/images/icons/githubpages.svg"
+      }
+    ],
+    "project": {
+      "label": "Explore the Jenkins pipeline",
+      "href": "/projects/cicd-pipeline.html"
+    }
+  },
+  {
+    "title": "Systems & automation",
+    "description": "Schedule recurring operations, serve static applications, and investigate production issues.",
+    "tools": [
+      {
+        "name": "Linux",
+        "icon": "/assets/images/icons/linux.svg"
+      },
+      {
+        "name": "Python",
+        "icon": "/assets/images/icons/python.svg"
+      },
+      {
+        "name": "Shell scripting",
+        "icon": "/assets/images/icons/gnubash.svg"
+      },
+      {
+        "name": "SQL"
+      },
+      {
+        "name": "jq"
+      },
+      {
+        "name": "Snowflake",
+        "icon": "/assets/images/icons/snowflake.svg"
+      },
+      {
+        "name": "Sybase"
+      },
+      {
+        "name": "IBM Db2"
+      },
+      {
+        "name": "React",
+        "icon": "/assets/images/icons/react.svg"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "/assets/images/icons/javascript.svg"
+      },
+      {
+        "name": "TypeScript",
+        "icon": "/assets/images/icons/typescript.svg"
+      },
+      {
+        "name": "Astro",
+        "icon": "/assets/images/icons/astro.svg"
+      },
+      {
+        "name": "C++",
+        "icon": "/assets/images/icons/cpp.svg"
+      },
+      {
+        "name": "Windows",
+        "icon": "/assets/images/icons/windows.svg"
+      },
+      {
+        "name": "macOS",
+        "icon": "/assets/images/icons/macos.svg"
+      },
+      {
+        "name": "Cron"
+      },
+      {
+        "name": "NGINX",
+        "icon": "/assets/images/icons/nginx.svg"
+      }
+    ],
+    "project": {
+      "label": "Explore S3 event automation",
+      "href": "/projects/s3-event-trigger.html"
+    }
+  }
+]

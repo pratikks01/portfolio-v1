@@ -1,0 +1,20 @@
+---
+import type { skillGroups } from "../../content/site";
+import { safeUrl } from "../../lib/content";
+
+interface Props {
+  tools: (typeof skillGroups)[number]["tools"];
+}
+const { tools } = Astro.props;
+---
+
+<ul class="skill-tools" aria-label="Technologies">
+  {tools.map((tool) => (
+    <li class="skill">
+      {tool.icon && (
+        <img src={safeUrl(tool.icon)} alt="" width="20" height="20" />
+      )}
+      <span>{tool.name}</span>
+    </li>
+  ))}
+</ul>

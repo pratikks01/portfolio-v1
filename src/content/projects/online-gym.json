@@ -1,0 +1,59 @@
+{
+  "order": 5,
+  "id": "online-gym",
+  "title": "Online Gym Website",
+  "image": "/assets/images/projects/OnlineGym.png",
+  "thumbnail": "/assets/images/projects/online-gym-thumbnail.webp",
+  "description": "An exercise browser that shows target muscles, animated examples, and video tutorials. Built with React and Material UI, using ExerciseDB and the YouTube API.",
+  "skills": [
+    "React",
+    "Material UI",
+    "ExerciseDB API",
+    "YouTube API",
+    "Netlify"
+  ],
+  "links": {
+    "demo": "https://online-gym.netlify.app/",
+    "github": "https://github.com/pratikks01/fitness-app"
+  },
+  "showOnHome": false,
+  "caseStudy": {
+    "slug": "online-gym",
+    "title": "Finding exercises with Online Gym",
+    "summary": "A React and Material UI exercise browser that brings search, movement details, and video guides together.",
+    "imageAlt": "Screenshot of the Online Gym exercise browser.",
+    "imageCaption": "The exercise browser lets visitors search or browse to find a movement.",
+    "socialImage": "/assets/images/social/online-gym.png",
+    "socialImageAlt": "Finding exercises with Online Gym, by Pratik Shastrakar",
+    "sections": [
+      {
+        "title": "Find a movement",
+        "paragraphs": [
+          "Visitors can search for an exercise or browse the catalog and move through pages of results. Selecting an exercise opens its own detail view."
+        ]
+      },
+      {
+        "title": "Bring guidance into the detail view",
+        "paragraphs": [
+          "ExerciseDB provides exercise data such as target muscles and equipment. The app presents that information alongside GIFs and related YouTube videos so a visitor can see how the movement is performed."
+        ]
+      },
+      {
+        "title": "Walk through a search",
+        "paragraphs": [
+          "Search for a movement, open a result, and check the equipment and target muscle before choosing a video. The flow takes a visitor from discovery to instruction without leaving the exercise detail page to look up each piece separately."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Project documentation",
+        "url": "https://github.com/pratikks01/fitness-app/blob/main/README.md"
+      },
+      {
+        "label": "Application source",
+        "url": "https://github.com/pratikks01/fitness-app/tree/main/src"
+      }
+    ]
+  }
+}

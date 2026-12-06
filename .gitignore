@@ -26,3 +26,10 @@ REFACTORING_GUIDE.md
 
 # Node dependencies
 node_modules/
+# Astro build output
+.astro/
+dist/
+
+# Browser test output
+/playwright-report/
+/test-results/

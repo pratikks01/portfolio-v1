@@ -1,0 +1,94 @@
+.footer-container {
+  margin-top: clamp(2.5rem, 7vw, 5rem);
+  border-top: 1px solid #3e4b62;
+  background: #192237;
+}
+
+.footer {
+  max-width: 1150px;
+  margin-inline: auto;
+  padding: clamp(1.35rem, 4vw, 2.1rem) clamp(1rem, 4vw, 2rem) 1rem;
+}
+
+.footer-main,
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+}
+
+.footer-logo {
+  display: inline-block;
+  color: var(--color-primary);
+  font-family: "Fira Code", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.footer-identity p,
+.copyright {
+  color: #c9d3e7;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.footer-identity p {
+  margin-top: 0.35rem;
+}
+
+.copyright span {
+  color: inherit;
+}
+
+.footer-links,
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.35rem;
+}
+
+.footer-links a,
+.footer-socials a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border-radius: 0.4rem;
+}
+
+.footer-links a {
+  padding-inline: 0.55rem;
+  color: #e0e6f2;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.footer-links a:is(:hover, :focus-visible) {
+  color: var(--color-primary);
+  background: #29364d;
+}
+
+.footer-meta {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #3e4b62;
+}
+
+.footer-socials a {
+  min-width: 44px;
+  justify-content: center;
+  border: 1px solid #52617a;
+  border-radius: 50%;
+}
+
+.footer-socials a:is(:hover, :focus-visible) i {
+  color: var(--color-primary);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "LinkedIn",
+    "url": "https://www.linkedin.com/in/pratikshastrakar/",
+    "icon": "fa-brands fa-linkedin-in",
+    "label": "Connect on LinkedIn"
+  },
+  {
+    "name": "GitHub",
+    "url": "https://github.com/pratikks01",
+    "icon": "fa-brands fa-github",
+    "label": "Check out my projects on GitHub"
+  },
+  {
+    "name": "Twitter",
+    "url": "https://x.com/pratikks01",
+    "icon": "fa-brands fa-x-twitter",
+    "label": "Follow on X (Twitter)"
+  },
+  {
+    "name": "Instagram",
+    "url": "https://www.instagram.com/pratikks01/",
+    "icon": "fa-brands fa-instagram",
+    "label": "Follow on Instagram"
+  },
+  {
+    "name": "Email",
+    "url": "mailto:pshastrakar4@gmail.com",
+    "icon": "fa-solid fa-envelope",
+    "label": "Send me an email"
+  },
+  {
+    "name": "Photography",
+    "url": "https://instagram.com/picbypratik",
+    "icon": "fa-solid fa-camera",
+    "label": "Check out my photos"
+  }
+]

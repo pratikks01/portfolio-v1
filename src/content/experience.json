@@ -1,0 +1,87 @@
+[
+  {
+    "company": "Morgan Stanley",
+    "companyUrl": "https://www.morganstanley.com/",
+    "position": "Technology Associate",
+    "roles": [
+      {
+        "position": "Technology Associate",
+        "employmentType": "Full-time",
+        "startMonth": 3,
+        "startYear": 2026,
+        "recognition": "RPE India Quarterly Awards 2026"
+      },
+      {
+        "position": "SRE Consultant",
+        "startMonth": 1,
+        "startYear": 2024,
+        "endMonth": 3,
+        "endYear": 2026
+      }
+    ],
+    "location": "Mumbai, MH",
+    "locationType": "Hybrid",
+    "startMonth": 1,
+    "startYear": 2024,
+    "endMonth": null,
+    "endYear": null,
+    "highlight": "Reduced recurring manual work by an estimated 30% by automating operational tasks with Python and shell scripts.",
+    "details": [
+      "Designed and built <strong>TCM Review Companion</strong>, an AI-assisted tool that analyzes production change tickets, linked work items, approvals, deployment/rollback details, and related code changes to generate a structured summary of risks and gaps, helping teams prepare for change reviews and make faster, evidence-based go/no-go decisions.",
+      "Led adoption of AI-assisted development tools and trained team members to use <strong>Claude Code and GitHub Copilot</strong>, covering prompting practices, <strong>MCP</strong> integrations, and custom AI skills and agents, improving productivity on code review and investigation tasks.",
+      "Built and maintained multi-source observability dashboards in <strong>Grafana</strong>, combining <strong>Prometheus</strong>, <strong>Loki</strong>, and direct database queries with custom canvas panels to unify monitoring across application, batch, and infrastructure layers.",
+      "Designed and built Python and shell scripts that eliminated recurring manual operational tasks, reducing manual effort by an estimated <strong>30%</strong>.",
+      "Diagnosed and resolved production incidents in tier-1 P&L reporting applications under strict SLA and uptime requirements. Investigated root causes through code review and SQL queries in <strong>Sybase, Db2, and Snowflake</strong>."
+    ]
+  },
+  {
+    "company": "Wiley Edge (now mthree)",
+    "companyUrl": "https://www.wiley.com/edge/",
+    "position": "Site Reliability Engineering Intern",
+    "location": "Remote",
+    "locationType": "remote",
+    "startMonth": 8,
+    "startYear": 2023,
+    "endMonth": 11,
+    "endYear": 2023,
+    "highlight": "Reduced manual Linux administration effort by 60% with shell scripts and scheduled jobs.",
+    "details": [
+      "Automated Linux system administration tasks using shell scripts and cron jobs, reducing manual effort by 60%.",
+      "Designed and deployed Dockerized applications, integrating CI/CD pipelines with Jenkins, cutting deployment failures by 30%.",
+      "Monitored and optimized system performance with Prometheus and Grafana, enhancing infrastructure visibility."
+    ]
+  },
+  {
+    "company": "LTIMindtree Ltd.",
+    "companyUrl": "https://www.ltimindtree.com/",
+    "position": "Intern",
+    "location": "Remote",
+    "locationType": "remote",
+    "startMonth": 2,
+    "startYear": 2023,
+    "endMonth": 5,
+    "endYear": 2023,
+    "details": [
+      "Developed a solid understanding of the .NET Framework and its applications in creating scalable and efficient software solutions.",
+      "Developed infrastructure as code using Terraform, automating cloud deployments.",
+      "Integrated Jenkins with Kubernetes for seamless CI/CD pipeline automation.",
+      "Orchestrated containerized applications on Kubernetes, ensuring security and scalability."
+    ]
+  },
+  {
+    "company": "Microsoft Future Ready Talent",
+    "companyUrl": "",
+    "position": "Cloud Intern",
+    "location": "Remote",
+    "locationType": "remote",
+    "startMonth": 5,
+    "startYear": 2022,
+    "endMonth": 8,
+    "endYear": 2022,
+    "details": [
+      "Practiced creating and managing resources in Microsoft Azure.",
+      "Developed and hosted a prototype project on Azure Static Web Apps.",
+      "Implemented role-based access control (RBAC) for Azure Blob Storage, ensuring secure resource access."
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "order": 6,
+  "id": "sudoku-solver",
+  "title": "Sudoku Solver",
+  "image": "/assets/images/projects/sudokuSolver.png",
+  "thumbnail": "/assets/images/projects/sudoku-solver-thumbnail.webp",
+  "description": "A Sudoku solver that uses C++ backtracking to check row, column, and 3×3 box constraints. The web interface uses HTML, CSS, and JavaScript.",
+  "skills": ["HTML5", "CSS3", "JavaScript"],
+  "links": {
+    "github": "https://github.com/pratikks01/SudukoSolverWeb/tree/main"
+  },
+  "showOnHome": false,
+  "caseStudy": {
+    "slug": "sudoku-solver",
+    "title": "Solving Sudoku with backtracking",
+    "summary": "A web interface for entering Sudoku puzzles, with a solver based on row, column, and 3×3 box constraints.",
+    "imageAlt": "Screenshot of the Sudoku Solver grid.",
+    "imageCaption": "The Sudoku board is the interface for entering a puzzle and viewing the solution.",
+    "socialImage": "/assets/images/social/sudoku-solver.png",
+    "socialImageAlt": "Solving Sudoku with backtracking, by Pratik Shastrakar",
+    "sections": [
+      {
+        "title": "Represent the puzzle",
+        "paragraphs": [
+          "The board holds the given digits and empty cells. Each candidate digit must be valid against the occupied cells in its row, column, and 3×3 box."
+        ]
+      },
+      {
+        "title": "Search with backtracking",
+        "paragraphs": [
+          "The C++ solver tries a valid digit in an empty cell and continues through the remaining grid. When a later cell has no valid candidate, it clears the previous guess and tries another branch."
+        ]
+      },
+      {
+        "title": "Check a solution",
+        "paragraphs": [
+          "A completed board should preserve the givens and satisfy all three constraints. Checking the rows, columns, and boxes gives a direct way to verify the result independently of the search."
+        ]
+      }
+    ],
+    "sources": []
+  }
+}

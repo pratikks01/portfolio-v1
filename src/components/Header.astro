@@ -1,0 +1,107 @@
+---
+import { currentPage, siteDomain, sitePages, siteUrl } from "../lib/navigation";
+---
+
+<header class="header">
+  <div class="header-inner">
+    <a
+      href={siteUrl}
+      class="header-logo"
+      aria-current={Astro.url.pathname === "/" ? "page" : undefined}
+    >
+      {siteDomain}
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button
+        class="toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+      >
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <span>Menu</span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        {sitePages.map(({ href, label }) => (
+          <li class="nav-item">
+            <a
+              href={href}
+              class:list={{ "nav-resume": label === "Resume" }}
+              aria-current={currentPage(Astro.url.pathname, href)}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<noscript>
+  <style is:inline>
+    @media (width < 768px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+      .header .nav {
+        width: 100%;
+      }
+      .header .toggle {
+        display: none;
+      }
+      .header .nav-menu {
+        position: static;
+        max-height: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+        display: flex;
+        flex-flow: row wrap;
+        background: transparent;
+        border: 0;
+        padding: 0 0 0.5rem;
+      }
+    }
+  </style>
+</noscript>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".nav .toggle");
+  const menu = document.querySelector<HTMLElement>("#nav-menu");
+  const icon = toggle?.querySelector("i");
+  const mobile = matchMedia("(width < 768px)");
+
+  function syncMenuFocus() {
+    if (menu) {
+      menu.inert =
+        mobile.matches && toggle?.getAttribute("aria-expanded") !== "true";
+    }
+  }
+
+  function setExpanded(expanded: boolean) {
+    menu?.classList.toggle("active", expanded);
+    toggle?.setAttribute("aria-expanded", String(expanded));
+    icon?.classList.toggle("fa-bars", !expanded);
+    icon?.classList.toggle("fa-times", expanded);
+    syncMenuFocus();
+  }
+
+  syncMenuFocus();
+  mobile.addEventListener("change", syncMenuFocus);
+
+  toggle?.addEventListener("click", () =>
+    setExpanded(toggle.getAttribute("aria-expanded") !== "true"),
+  );
+  toggle?.closest("nav")?.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      toggle.getAttribute("aria-expanded") === "true"
+    ) {
+      toggle.focus();
+      setExpanded(false);
+    }
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  expandable?: boolean;
+  detailsLabel: string;
+}
+const { expandable = true, detailsLabel } = Astro.props;
+---
+
+<article class="about-card">
+  <slot name="heading" />
+  {expandable && (
+    <details class="about-disclosure">
+      <summary>{detailsLabel}</summary>
+      <div class="card-description">
+        <slot />
+      </div>
+    </details>
+  )}
+</article>

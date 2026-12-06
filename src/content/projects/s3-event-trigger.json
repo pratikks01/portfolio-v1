@@ -1,0 +1,52 @@
+{
+  "order": 2,
+  "id": "s3-event-trigger",
+  "title": "AWS S3 Event Trigger",
+  "image": "/assets/images/projects/s3-event-thumbnail.png",
+  "thumbnail": "/assets/images/projects/s3-event-trigger-thumbnail.webp",
+  "description": "Sends an email notification when a file is uploaded to Amazon S3. A Python function on AWS Lambda processes the event and publishes the notification to Amazon SNS.",
+  "skills": ["Amazon S3", "AWS Lambda", "Amazon SNS", "Shell scripting"],
+  "links": {
+    "github": "https://github.com/pratikks01/s3-event-trigger"
+  },
+  "showOnHome": false,
+  "caseStudy": {
+    "slug": "s3-event-trigger",
+    "title": "From S3 upload to email",
+    "summary": "An event-driven notification workflow using S3, Python on AWS Lambda, and Amazon SNS.",
+    "imageAlt": "Project illustration for the S3 upload notification workflow.",
+    "imageCaption": "The project sends an email notification when a file is uploaded.",
+    "socialImage": "/assets/images/social/s3-event-trigger.png",
+    "socialImageAlt": "From S3 upload to email, by Pratik Shastrakar",
+    "sections": [
+      {
+        "title": "Start with the upload",
+        "paragraphs": [
+          "A file upload creates an S3 event that invokes the Python Lambda function. That event gives the function the context it needs to identify the upload."
+        ]
+      },
+      {
+        "title": "Send the useful details",
+        "paragraphs": [
+          "The workflow extracts the bucket and object identifiers from the event JSON and publishes them to an SNS topic. SNS handles email delivery to subscribers. The project also uses jq for JSON processing."
+        ]
+      },
+      {
+        "title": "Follow a test upload",
+        "paragraphs": [
+          "Upload a test file and look for its object key in the email. If the email is missing, check whether Lambda received the event, whether it published a message, and whether the email subscription was confirmed."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Workflow and setup",
+        "url": "https://github.com/pratikks01/s3-event-trigger/blob/main/README.md"
+      },
+      {
+        "label": "Lambda project files",
+        "url": "https://github.com/pratikks01/s3-event-trigger/tree/main/s3-lambda-function"
+      }
+    ]
+  }
+}

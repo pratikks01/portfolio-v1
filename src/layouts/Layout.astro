@@ -1,0 +1,134 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { profile } from "../content/site";
+import { safeUrl } from "../lib/content";
+
+import page404 from "../styles/404page.css?url&no-inline";
+import about from "../styles/about.css?url&no-inline";
+import caseStudy from "../styles/case-study.css?url&no-inline";
+import footer from "../styles/footer.css?url&no-inline";
+import header from "../styles/header.css?url&no-inline";
+import home from "../styles/home.css?url&no-inline";
+import main from "../styles/main.css?url&no-inline";
+import photos from "../styles/photos.css?url&no-inline";
+import projects from "../styles/projects.css?url&no-inline";
+import resume from "../styles/resume.css?url&no-inline";
+
+const stylesheet = {
+  "404page": page404,
+  about,
+  "case-study": caseStudy,
+  footer,
+  header,
+  home,
+  main,
+  photos,
+  projects,
+  resume,
+};
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  socialImage?:
+    | string
+    | { path: string; alt: string; width: number; height: number };
+  errorPage?: boolean;
+  styles: (keyof typeof stylesheet)[];
+}
+const {
+  title,
+  description,
+  canonicalPath,
+  socialImage,
+  errorPage = false,
+  styles,
+} = Astro.props;
+const imageDetails = typeof socialImage === "object" ? socialImage : undefined;
+const imagePath =
+  typeof socialImage === "string" ? socialImage : imageDetails?.path;
+const imageUrl = imagePath
+  ? new URL(safeUrl(imagePath), Astro.site)
+  : undefined;
+const canonical = canonicalPath && new URL(canonicalPath, Astro.site);
+const fonts = errorPage
+  ? "https://fonts.googleapis.com/css?family=Noto+Sans|Fira+Mono&display=swap"
+  : "https://fonts.googleapis.com/css2?family=Nunito&family=Fira+Code&display=swap";
+const sheets: (keyof typeof stylesheet)[] = errorPage
+  ? ["main", ...styles]
+  : ["main", "header", ...styles, "footer"];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="author" content={profile.name} />
+    {errorPage && <meta name="robots" content="noindex" />}
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    {description && (
+      <>
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+      </>
+    )}
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {imageUrl && <meta property="og:image" content={imageUrl.href} />}
+    {imageDetails && imageUrl && (
+      <>
+        <meta property="og:image:alt" content={imageDetails.alt} />
+        <meta property="og:image:width" content={String(imageDetails.width)} />
+        <meta
+          property="og:image:height"
+          content={String(imageDetails.height)}
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={imageUrl.href} />
+        <meta name="twitter:image:alt" content={imageDetails.alt} />
+      </>
+    )}
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/favicons/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/assets/favicons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/assets/favicons/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/assets/favicons/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href={fonts} />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    {sheets.map((sheet) => (
+      <link rel="stylesheet" href={stylesheet[sheet]} />
+    ))}
+  </head>
+  <body>
+    {!errorPage && <Header />}
+    <slot />
+    {!errorPage && <Footer />}
+  </body>
+</html>

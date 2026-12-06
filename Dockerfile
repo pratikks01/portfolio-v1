@@ -1,11 +1,17 @@
-# Use a lightweight Nginx image
-FROM nginx:alpine
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY astro.config.mjs tsconfig.json ./
+COPY src/ src/
+COPY public/ public/
+RUN npm run build
 
-# Copy all static assets into the Nginx web root directory
-COPY . /usr/share/nginx/html/
+FROM nginx:alpine AS web
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Expose port 80
-EXPOSE 80
+FROM web AS release
+COPY --from=site-dist / /usr/share/nginx/html/
 
-# Start Nginx in the foreground
-CMD ["nginx", "-g", "daemon off;"]
+FROM web AS local
+COPY --from=build /app/dist/ /usr/share/nginx/html/

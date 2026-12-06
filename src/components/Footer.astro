@@ -1,0 +1,45 @@
+---
+import { profile } from "../content/site";
+import { safeUrl } from "../lib/content";
+import { siteDomain, sitePages, siteUrl } from "../lib/navigation";
+import SocialLinks from "./SocialLinks.astro";
+---
+
+<footer class="footer-container">
+  <div class="footer">
+    <div class="footer-main">
+      <div class="footer-identity">
+        <a href={siteUrl} class="footer-logo">
+          {siteDomain}
+        </a>
+        <p>{profile.focus}</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          {sitePages.map(({ href, label }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+          <li>
+            <a href={safeUrl(`mailto:${profile.email}`)}>Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <p class="copyright">
+        © <span id="current-year">{new Date().getFullYear()}</span>{" "}
+        {profile.name}
+      </p>
+      <ul class="footer-socials" aria-label="Social links">
+        <SocialLinks compact />
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const year = document.querySelector("#current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>

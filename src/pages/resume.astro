@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ResumeContent from "../features/resume/ResumeContent.astro";
+import resume from "../content/resume";
+import { safeUrl } from "../lib/content";
+---
+
+<Layout
+  title="Resume ~ Pratik Shastrakar"
+  description="Pratik Shastrakar’s professional experience and academic background."
+  styles={["resume"]}
+>
+  <main class="main-container project-section">
+    <section>
+      <div class="page-title">
+        <img src="/assets/images/icons/resume.svg" alt="Resume Icon" />
+        <h2>
+          pratik.<span class="pink">resume</span>
+        </h2>
+      </div>
+      <p class="section-description">
+        My professional experience and academic background.
+      </p>
+
+      <div class="resume-controls">
+        <a
+          href={safeUrl(resume.personal.pdfLink)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+        >
+          <i class="fa-solid fa-file-pdf"></i> Download PDF
+        </a>
+      </div>
+
+      <div class="resume-container" id="resume-content">
+        <ResumeContent />
+      </div>
+    </section>
+  </main>
+</Layout>

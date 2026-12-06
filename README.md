@@ -1,125 +1,79 @@
-# Pratik Shastrakar - Developer Portfolio
+# Pratik Shastrakar’s Portfolio
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/a97a8c74-04cc-4b59-b7b9-71d2800ca95f/deploy-status)](https://app.netlify.com/sites/pratikportfolio-v1/deploys)
-[![HTML5](https://img.shields.io/badge/-HTML5-E44D26?style=flat&logo=html5&logoColor=white)](https://www.w3.org/html/)
-[![CSS3](https://img.shields.io/badge/-CSS3-2965f1?style=flat&logo=css3&logoColor=white)](https://www.w3schools.com/css/)
-[![JavaScript](https://img.shields.io/badge/-JavaScript-F0DB4F?style=flat&logo=javascript&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+A static portfolio built with Astro, TypeScript, and the original CSS and artwork. [View the portfolio](https://pratikshastrakar.netlify.app/).
 
-This is the source code for my personal developer portfolio website. It showcases my skills, experience, projects, and serves as an interactive online resume.
+## Run locally
 
-**Live Website:** [pratikshastrakar.in](https://pratikshastrakar.netlify.app/)
+Use Node.js 24 and npm.
 
-## 🚀 Features
-
-- **Dynamic Content:** All profile data, projects, experience, and resume details are driven by JSON files, making updates extremely easy without touching HTML/JS.
-- **Fully Responsive:** Adapts seamlessly to all screen sizes (mobile, tablet, desktop).
-- **Custom Design:** Built with modern CSS (CSS Variables, Flexbox, Grid) without relying on heavy frameworks.
-- **Performance Optimized:** Lightweight assets, semantic HTML, and dynamic JavaScript rendering.
-
-## 🛠️ Built With
-
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Fonts:** [Fira Code](https://fonts.google.com/specimen/Fira+Code) (headings/code) & [Nunito](https://fonts.google.com/specimen/Nunito) (normal text)
-- **Icons:** [FontAwesome](https://fontawesome.com/) & custom SVG assets
-- **Hosting/Deployment:** [Netlify](https://www.netlify.com/)
-
----
-
-## 📂 Project Structure
-
-```text
-portfolio-v1/
-├── index.html        # Home Page
-├── about.html        # About & Experience Page
-├── projects.html     # All Projects Page
-├── resume.html       # Resume/CV Page
-├── _redirects        # Netlify routing rules
-├── data/             # 🗃️ SOURCE OF TRUTH FOR CONTENT
-│   ├── data.json     # Site-wide data (Profile, Socials, Skills, Projects, Experience)
-│   └── resume.json   # Resume-specific data
-└── assets/           # Static assets
-    ├── css/          # Stylesheets (modularized)
-    ├── js/           # JavaScript logic and dynamic rendering
-    ├── images/       # Project thumbnails, profile pic, icons
-    └── favicons/     # Site favicons
+```sh
+npm ci
+npm run dev
 ```
 
----
+Open the URL printed by Astro. Run `npm run verify` to check formatting, Astro and TypeScript, unit tests, and the production build. Use `npm run format` to apply formatting. To run the desktop and mobile smoke tests against that build, install Chromium once with `npx playwright install chromium`, then run `npm run test:browser`.
 
-## 📝 How to Update the Portfolio
+## Repository structure
 
-This portfolio is designed to be easily updatable. **You do not need to edit HTML files to update your information.**
+| Path                                 | Responsibility                                                                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `src/pages/`                         | Static routes and page composition                                                                 |
+| `src/features/`                      | Project cards and queries, About and résumé components, and the photo gallery and image processing |
+| `src/content/`                       | Editable data and its build-time validation schemas                                                |
+| `src/content.config.ts`              | Astro project collection registration                                                              |
+| `src/components/` and `src/layouts/` | Shared UI and the site shell                                                                       |
+| `src/styles/`                        | Global and page styles emitted by the build                                                        |
+| `src/photos/`                        | Original gallery photos and optional caption files                                                 |
+| `public/`                            | Site assets and hosting files copied into the build                                                |
+| `tests/`                             | Unit tests and desktop and mobile browser smoke tests                                              |
 
-All content is managed via the JSON files located in the `data/` directory.
+Routes compose feature components. Content validation runs on the build side, and photo processing generates metadata-stripped WebP derivatives. The public photo gallery loads the generated files.
 
-### 1. Updating General Info, Projects, & Experience (`data/data.json`)
+## Update content
 
-Open `data/data.json` to modify the following:
+| To edit                                    | Where                                                |
+| ------------------------------------------ | ---------------------------------------------------- |
+| Bio, headline, contact email, and portrait | `src/content/profile.json`                           |
+| Companies, roles, and accomplishments      | `src/content/experience.json`                        |
+| Degrees, coursework, and awards            | `src/content/education.json`                         |
+| Tech stack groups and tool icons           | `src/content/skills.json`                            |
+| Social links                               | `src/content/socials.json`                           |
+| Projects and their case studies            | One JSON file per project in `src/content/projects/` |
+| Résumé content and PDF link                | `src/content/resume.json`                            |
 
-- **Profile Info (`profile`):** Update your title, bio, location, gap months (for experience calculation).
-- **Social Links (`socials`):** Add or remove social media links.
-- **Projects (`projects`):**
-  - To add a new project, append a new object to the `projects` array.
-  - Set `"showOnHome": true` to feature the project on the landing page.
-  - Make sure the `"image"` path points to a valid image in `assets/images/projects/`.
-- **Experience (`experience`):** Update your job roles, dates, and bullet points.
-- **Education (`education`):** Update your academic history.
-- **Skills (`skills`):** Add new tech stack icons. Make sure to download the SVG/PNG and place it in `assets/images/icons/`.
+Add a project by copying an existing entry and giving it a unique `id`. Projects display in ascending `order`. Set `showOnHome` to `true` to feature a project. Put thumbnails in `public/assets/images/projects/` and reference them with paths such as `/assets/images/projects/example.png`. The first four entries in `socials` appear on the home page and in the footer.
 
-### 2. Updating the Resume Page (`data/resume.json`)
+A project with a `caseStudy` entry gets a page at `/projects/<slug>.html` and a link on its card. Use a unique lowercase slug and keep it stable when editing a published case study. Social preview images live in `public/assets/images/social/`.
 
-Open `data/resume.json` to modify the dedicated Resume page (`resume.html`):
+To add a company, copy a company entry in `experience.json`. For a promotion or role change at the same company, add a role to that company’s `roles` array. Use `highlight` for an outcome that should stay visible. Use month numbers from 1 to 12 and set both end-date fields to `null` for an ongoing role. Work and education details and résumé summaries and bullets support `<strong>…</strong>` for emphasis. Use site-root paths, HTTPS links, or `mailto:` links in content.
 
-- **Personal Details:** Update your contact info and the link to your downloadable PDF (`pdfLink`).
-- **Summary:** Update your professional summary paragraph.
-- **Experience / Projects / Education / Skills:** These arrays directly populate the resume layout. They are kept separate from `data.json` to allow for resume-specific formatting and tailoring.
+Each group in `skills.json` shows its first four tools up front. Add related tools to the end of a group to place them under **More technologies**. Tool icons and case study links are optional. Additional brand icons come from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/16.40.0) and are stored locally under `public/assets/images/icons/`.
 
-> **Pro Tip:** If you make changes to `data.json` or `resume.json` and the page doesn't load or breaks, ensure your JSON syntax is valid. Missing commas or unescaped quotes will break the JavaScript renderer. You can use a tool like [JSONLint](https://jsonlint.com/) to validate your changes.
+## Add photographs
 
----
+Each folder directly inside `src/photos/` is one gallery post. Name it for the set, such as `flamingos-at-seawoods`. Put JPEG, PNG, WebP, or AVIF images inside and number them in the order you want. The first image becomes the cover. An optional UTF-8 `caption.txt` inside the folder applies to the whole set.
 
-## 💻 Local Development Setup
+```text
+src/photos/
+  flamingos-at-seawoods/
+    01.jpg
+    02.jpg
+    03.jpg
+    caption.txt
+  kingfisher.jpg
+  kingfisher.jpg.txt
+```
 
-To run this project locally and preview your updates:
+Images directly in `src/photos/` still appear as single-photo posts. To add a caption there, use a sidecar named after the full filename plus `.txt`. A single photo without a sidecar uses its embedded EXIF description when present.
 
-1. Clone the repository to your local machine.
-2. Since the site fetches data from local JSON files, you **must run a local server** to avoid CORS errors in your browser. You cannot just double-click `index.html`.
+Sets are sorted by their most recent capture date, with undated sets sorted by name after dated sets. The lightbox reads each image’s capture date, camera, lens, focal length, aperture, shutter speed, and ISO when present. The build publishes metadata-stripped WebP copies, and any original you commit to a public Git repository is visible there. Rebuild and redeploy after editing the folder.
 
-**Using VS Code (Recommended):**
+## Build and deploy
 
-- Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension.
-- Right-click `index.html` and select **"Open with Live Server"**.
+Run `npm run verify` to generate and check `dist/`, then `npm run preview` to view it locally.
 
-**Using Python:**
-
-- Open your terminal in the project directory.
-- Run: `python3 -m http.server 8000`
-- Visit `http://localhost:8000` in your browser.
-
-**Using Node.js (npx):**
-
-- Open your terminal and run: `npx serve .`
-
----
-
-## 🎨 Color Scheme
-
-- **Oxford Blue** (`#1d263b`) - Page background color
-- **White** (`#ffffff`) - Primary text
-- **Charm Pink** (`#f08cae`) - Primary accent, links, hover effects
-- **Shamrock Green** (`#399e5a`) - Secondary accent, link hovers
-- **Viridian Green** (`#0fa3b1`) - Project skill text color
-- **Yellow / Gold** (`#fdca40`) - Headings
-
----
-
-## 📬 Creator / Maintainer
-
-**Pratik Shastrakar** ([@pratikks01](https://github.com/pratikks01))
-
-If you have any questions, comments, or concerns, feel free to contact me:
-
-[![Email](https://img.shields.io/badge/Gmail-c14438?style=flat&logo=Gmail&logoColor=white)](mailto:pshastrakar4@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pratikshastrakar/)
-[![Twitter](<https://img.shields.io/badge/X_(Twitter)-000000?style=flat&logo=x&logoColor=white>)](https://x.com/pratikks01)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/pratikks01/)
+- **Pull requests** run formatting, type checks, unit tests, a production build, and desktop and mobile Chromium tests. A failed browser test can leave a diagnostic trace in the Actions run.
+- **GitHub Pages** publishes the verified build on pushes to `main`. To rebuild and publish the current `main`, open the **Portfolio CI/CD** workflow in Actions and choose **Run workflow** on that branch. In **Settings → Pages**, the source must be **GitHub Actions**.
+- **Docker / GHCR** packages that same build output with nginx. The workflow checks the homepage content, clean URLs, gallery route, and custom 404 before pushing the `main` and `sha-<commit>` tags. For local development, `docker compose up --build` builds and serves the site on port 8080.
+- **External links** are checked in a separate advisory job, so a third-party timeout or rate limit does not delay a release. Dependabot checks GitHub Actions, npm dependencies, and Docker base images weekly.
+- **Netlify** builds with `npm run build` and publishes `dist/`. Check the deploy log and verify the project links and photo gallery on the deploy preview before promoting it.

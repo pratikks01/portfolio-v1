@@ -1,0 +1,59 @@
+{
+  "order": 1,
+  "id": "cicd-pipeline",
+  "title": "Jenkins CI/CD Pipeline for a Java Application",
+  "image": "/assets/images/projects/cicd-1.png",
+  "thumbnail": "/assets/images/projects/jenkins-cicd-thumbnail.webp",
+  "description": "A Jenkins pipeline that builds and tests a Java application, checks code quality with SonarQube, and deploys to Kubernetes through Argo CD.",
+  "skills": [
+    "Maven",
+    "Jenkins",
+    "SonarQube",
+    "Docker",
+    "Argo CD",
+    "Kubernetes"
+  ],
+  "links": {
+    "github": "https://github.com/pratikks01/cicd-argo-kubernetes"
+  },
+  "showOnHome": true,
+  "caseStudy": {
+    "slug": "cicd-pipeline",
+    "title": "From Java commit to Kubernetes",
+    "summary": "A Jenkins and Argo CD pipeline for building, checking, and deploying a Spring Boot application.",
+    "imageAlt": "Diagram of the Jenkins pipeline for the Java application.",
+    "imageCaption": "The pipeline overview connects the application build to the Kubernetes deployment.",
+    "socialImage": "/assets/images/social/cicd-pipeline.png",
+    "socialImageAlt": "From Java commit to Kubernetes, by Pratik Shastrakar",
+    "sections": [
+      {
+        "title": "Build and quality checks",
+        "paragraphs": [
+          "Jenkins starts with a checkout of the Java source. Maven compiles and packages the Spring Boot application, while SonarQube provides a code quality check before deployment."
+        ]
+      },
+      {
+        "title": "Deploy from Git",
+        "paragraphs": [
+          "The repository keeps the Spring Boot source and Kubernetes manifests in separate directories. The pipeline design uses Helm for a test deployment and Argo CD to reconcile the application configuration from Git."
+        ]
+      },
+      {
+        "title": "Follow a release",
+        "paragraphs": [
+          "For an example change, start with the Jenkins run to see what was built and checked. Then trace the version through the deployment manifests to the application in Kubernetes. Reviewers can inspect a release through both the build history and the deployment configuration."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Pipeline walkthrough",
+        "url": "https://github.com/pratikks01/cicd-argo-kubernetes/blob/main/README.md"
+      },
+      {
+        "label": "Kubernetes manifests",
+        "url": "https://github.com/pratikks01/cicd-argo-kubernetes/tree/main/spring-boot-app-manifests"
+      }
+    ]
+  }
+}

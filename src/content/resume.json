@@ -1,0 +1,88 @@
+{
+  "personal": {
+    "name": "Pratik P. Shastrakar",
+    "email": "pshastrakar4@gmail.com",
+    "linkedIn": "linkedin.com/in/pratikshastrakar",
+    "linkedInUrl": "https://linkedin.com/in/pratikshastrakar",
+    "website": "pratikshastrakar.in",
+    "websiteUrl": "https://pratikshastrakar.in/",
+    "pdfLink": "https://drive.google.com/file/d/1PLHaR6uDRmem_EKe8ZmBNlyG1XI3SIaX/view?usp=sharing"
+  },
+  "summary": "Production engineer transitioning into infrastructure and platform engineering, with more than two and a half years working on reliability, automation, and AI-assisted tooling for tier-1 financial reporting systems at Morgan Stanley. Built an AI-assisted change-review tool and led AI coding-tool adoption within the team. Built infrastructure projects with <strong>Kubernetes and Terraform</strong> and worked with Grafana, Prometheus, and Loki for observability.",
+  "experience": [
+    {
+      "company": "Morgan Stanley",
+      "location": "Mumbai, MH",
+      "title": "Technology Associate",
+      "date": "Mar 2026 – Present",
+      "bullets": [
+        "Designed and built <strong>TCM Review Companion</strong>, an AI-assisted tool that analyzes production change tickets, linked work items, approvals, deployment/rollback details, and related code changes to generate a structured summary of risks and gaps, helping teams prepare for change reviews and make faster, evidence-based go/no-go decisions.",
+        "Led adoption of AI-assisted development tools and trained team members to use <strong>Claude Code and GitHub Copilot</strong>, covering prompting practices, <strong>MCP</strong> integrations, and custom AI skills and agents, improving productivity on code review and investigation tasks.",
+        "Built and maintained multi-source observability dashboards in <strong>Grafana</strong>, combining <strong>Prometheus</strong>, <strong>Loki</strong>, and direct database queries with custom canvas panels to unify monitoring across application, batch, and infrastructure layers.",
+        "Designed and built Python and shell scripts that eliminated recurring manual operational tasks, reducing manual effort by an estimated <strong>30%</strong>.",
+        "Diagnosed and resolved production incidents in tier-1 P&L reporting applications under strict SLA and uptime requirements. Investigated root causes through code review and SQL queries in <strong>Sybase, Db2, and Snowflake</strong>."
+      ]
+    },
+    {
+      "company": "Wiley Edge (now mthree)",
+      "location": "Remote",
+      "title": "SRE Intern",
+      "date": "Aug – Nov 2023",
+      "bullets": [
+        "Automated Linux administration with shell scripts and cron, deployed containerized applications with Jenkins, and monitored system performance with Prometheus and Grafana during an SRE training program."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Cloud-Native Observability Platform",
+      "technologies": "AWS EKS, Terraform, Argo CD, OpenTelemetry, GitHub Actions",
+      "bullets": [
+        "Provisioned <strong>AWS EKS</strong> infrastructure using <strong>Terraform</strong> for infrastructure as code for a containerized multi-service application.",
+        "Implemented a <strong>GitOps</strong> deployment workflow with <strong>Argo CD</strong>, keeping the cluster state synchronized to a Git repository.",
+        "Built an observability layer using the <strong>OpenTelemetry</strong> Collector to capture logs, metrics, and traces, with a custom <strong>Grafana</strong> dashboard for SLI/SLO monitoring and <strong>Jaeger</strong> for distributed tracing.",
+        "Extended the pipeline with automated build and deployment stages via <strong>GitHub Actions</strong>, covering the path from commit to cluster deployment."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "BITS Pilani",
+      "location": "Remote",
+      "degree": "M.Tech in Cloud Computing (in progress)",
+      "date": "2026 – 2028"
+    },
+    {
+      "institution": "Shri Ramdeobaba College of Engineering and Management",
+      "location": "Nagpur, MH",
+      "degree": "B.E. in Electronics Engineering (CGPA 8.76)",
+      "date": "2020 – June 2023"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Core",
+      "items": "Linux, Python, Shell scripting, SQL (Sybase, Db2, Snowflake), Git"
+    },
+    {
+      "category": "Infrastructure & DevOps",
+      "items": "Kubernetes, Terraform, Argo CD, Docker, GitHub Actions, Jenkins"
+    },
+    {
+      "category": "AI Tooling",
+      "items": "Claude Code, GitHub Copilot, MCP, AI Skills/Agents"
+    },
+    {
+      "category": "Monitoring & Ops Tools",
+      "items": "Splunk, Grafana, Prometheus, Loki, OpenTelemetry, Jaeger, PagerDuty, ServiceNow"
+    },
+    {
+      "category": "Cloud",
+      "items": "AWS (EKS, VPC, EC2, IAM), Azure (Fundamentals)"
+    },
+    {
+      "category": "Certifications",
+      "items": "Microsoft AZ-900, AWS Cloud Practitioner, Cisco Networking"
+    }
+  ]
+}

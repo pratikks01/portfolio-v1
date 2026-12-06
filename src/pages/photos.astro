@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { profile } from "../content/site";
+import { safeUrl } from "../lib/content";
+import { getPhotoSets } from "../features/photos/gallery";
+import PhotoGallery from "../features/photos/PhotoGallery.astro";
+
+const sets = await getPhotoSets();
+---
+
+<Layout
+  title={`Photography | ${profile.name}`}
+  description="Photographs of birds, places, and everyday things by Pratik Shastrakar."
+  canonicalPath="/photos.html"
+  styles={["photos"]}
+>
+  <main class="main-container photo-gallery">
+    <div class="photo-journal-header">
+      <div>
+        <div class="page-title">
+          <img src="/assets/images/icons/camera.svg" alt="" />
+          <h1>
+            pratik.<span class="accent">photos</span>
+          </h1>
+        </div>
+        <p class="photo-intro">
+          Birds, places, and everyday moments I’ve photographed along the way.
+        </p>
+      </div>
+      <a class="gallery-link" href={safeUrl(profile.photographyUrl)}>
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        @picbypratik
+      </a>
+    </div>
+    <PhotoGallery {sets} />
+  </main>
+</Layout>

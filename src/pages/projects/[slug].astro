@@ -1,0 +1,86 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import { profile } from "../../content/site";
+import { getProjects } from "../../features/projects/projects";
+import { caseStudyPath, safeUrl } from "../../lib/content";
+
+export const getStaticPaths = (async () =>
+  (await getProjects()).flatMap((project) =>
+    project.caseStudy
+      ? [
+          {
+            params: { slug: project.caseStudy.slug },
+            props: { project, study: project.caseStudy },
+          },
+        ]
+      : [],
+  )) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { project, study } = Astro.props;
+---
+
+<Layout
+  title={`${study.title} | ${profile.name}`}
+  description={study.summary}
+  canonicalPath={caseStudyPath(study.slug)}
+  socialImage={{
+    path: study.socialImage,
+    alt: study.socialImageAlt,
+    width: 1200,
+    height: 630,
+  }}
+  styles={["case-study"]}
+>
+  <main class="main-container">
+    <article class="case-study">
+      <a class="case-link" href="/projects.html">
+        ← All projects
+      </a>
+      <h1>{study.title}</h1>
+      <p class="case-intro">{study.summary}</p>
+
+      <figure>
+        <img src={safeUrl(project.image)} alt={study.imageAlt} />
+        <figcaption>{study.imageCaption}</figcaption>
+      </figure>
+
+      {study.sections.map((section) => (
+        <section>
+          <h2>{section.title}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </section>
+      ))}
+
+      <section>
+        <h2>Project references</h2>
+        <ul>
+          {project.links.demo && (
+            <li>
+              <a class="case-link" href={safeUrl(project.links.demo)}>
+                Open the project demo
+              </a>
+            </li>
+          )}
+          {project.links.github && (
+            <li>
+              <a class="case-link" href={safeUrl(project.links.github)}>
+                View the project on GitHub
+              </a>
+            </li>
+          )}
+          {study.sources.map((source) => (
+            <li>
+              <a class="case-link" href={safeUrl(source.url)}>
+                {source.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  </main>
+</Layout>

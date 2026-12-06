@@ -1,0 +1,33 @@
+---
+import { socials } from "../content/site";
+import { safeUrl } from "../lib/content";
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+{compact
+  ? socials.slice(0, 4).map((social) => (
+      <li class="social-link">
+        <a
+          href={safeUrl(social.url)}
+          aria-label={social.name}
+          target={social.url.startsWith("https:") ? "_blank" : undefined}
+          rel="noopener noreferrer"
+        >
+          <i class={social.icon} aria-hidden="true"></i>
+        </a>
+      </li>
+    ))
+  : socials.map((social) => (
+      <a
+        class="social-media-item"
+        href={safeUrl(social.url)}
+        target={social.url.startsWith("https:") ? "_blank" : undefined}
+        rel="noopener noreferrer"
+      >
+        <i class={social.icon} aria-hidden="true"></i> {social.label}
+      </a>
+    ))}

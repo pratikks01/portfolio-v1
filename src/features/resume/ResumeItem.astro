@@ -1,0 +1,49 @@
+---
+import RichText from "../../components/RichText.astro";
+
+interface Props {
+  name: string;
+  location?: string;
+  role?: string;
+  roles?: { title: string; date: string }[];
+  date?: string;
+  technologies?: string;
+  bullets?: string[];
+}
+const { name, location, role, roles, date, technologies, bullets } =
+  Astro.props;
+---
+
+<div class="resume-item">
+  <div
+    class:list={[
+      "resume-item-header",
+      { "resume-project-header": technologies },
+    ]}
+  >
+    <span class="resume-item-title">{name}</span>
+    {technologies ? (
+      <>
+        <span class="resume-project-separator">|</span>
+        <span class="resume-technologies">{technologies}</span>
+      </>
+    ) : (
+      <span class="resume-item-location">{location}</span>
+    )}
+  </div>
+  {(roles ?? (role ? [{ title: role, date }] : [])).map((entry) => (
+    <div class="resume-item-subheader">
+      <span>{entry.title}</span>
+      <span>{entry.date}</span>
+    </div>
+  ))}
+  {bullets && bullets.length > 0 && (
+    <ul class="resume-list">
+      {bullets.map((bullet) => (
+        <li>
+          <RichText text={bullet} />
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

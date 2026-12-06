@@ -1,0 +1,425 @@
+.about-section {
+  max-width: 1150px;
+  margin-bottom: 4rem;
+}
+
+.about-section section {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.about-section h2 {
+  margin: 0 0 1rem;
+  color: var(--color-primary);
+  text-align: start;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.about-hero .page-title {
+  justify-content: start;
+  margin: 0;
+}
+
+.about-hero h1 {
+  min-width: 0;
+  font-size: clamp(1.65rem, 5vw, 2.65rem);
+  font-weight: 700;
+}
+
+.about-intro p {
+  max-width: 65ch;
+  margin-top: 1rem;
+  line-height: 1.65;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.about-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.profile-panel,
+.about-card,
+.history-archive {
+  min-width: 0;
+  border: 1px solid #52617a;
+  border-radius: 14px;
+  background: #242f45;
+}
+
+.profile-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.profile-panel img {
+  display: block;
+  width: min(8rem, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+}
+
+.profile-panel dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.profile-panel dl div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.profile-panel dt,
+.profile-panel dd {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-panel dt {
+  color: var(--color-secondary);
+  font-family: "Fira Code", monospace;
+}
+
+.profile-panel dd {
+  text-transform: capitalize;
+}
+
+.about-history {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 1.75rem;
+}
+
+.career-milestones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.career-milestones li {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 0.5rem 0;
+  border-top: 2px solid var(--color-secondary);
+  overflow-wrap: anywhere;
+}
+
+.career-milestones strong {
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.career-milestones span {
+  font-size: 0.78rem;
+}
+
+.career-milestones .milestone-year {
+  color: var(--color-primary);
+  font-family: "Fira Code", monospace;
+}
+
+.career-companies,
+.education-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.about-card {
+  padding: clamp(0.9rem, 3vw, 1.25rem);
+  overflow-wrap: anywhere;
+}
+
+.about-card h3,
+.about-card h4 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: start;
+}
+
+.company-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.company-heading a:hover,
+.company-heading a:focus-visible {
+  text-decoration: underline;
+}
+
+.about-meta {
+  margin-top: 0.25rem;
+  color: #d6deed;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.career-status {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #52617a;
+  border-radius: 0.4rem;
+  color: #bde1c3;
+  font-size: 0.74rem;
+}
+
+.company-roles {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 2px solid var(--color-secondary);
+  list-style: none;
+}
+
+.company-roles li {
+  position: relative;
+}
+
+.company-roles li::before {
+  position: absolute;
+  inset: 0.45rem auto auto -1.14rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  content: "";
+}
+
+.role-recognition,
+.experience-highlight,
+.education-institution {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.role-recognition {
+  color: var(--color-primary);
+}
+
+.experience-highlight {
+  margin-top: 1rem;
+  color: #bde1c3;
+}
+
+.about-disclosure {
+  margin-top: 0.8rem;
+  border-top: 1px solid #52617a;
+}
+
+.about-disclosure summary,
+.history-archive summary {
+  min-height: 44px;
+  padding-block: 0.7rem;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.history-archive {
+  margin-top: 0.85rem;
+}
+
+.history-archive summary {
+  padding-inline: 1rem;
+}
+
+.history-archive summary span {
+  color: #d6deed;
+}
+
+.archive-content {
+  margin: 0 0.75rem 0.75rem;
+}
+
+.archive-content .about-card {
+  background: var(--color-bg);
+}
+
+.card-description {
+  padding-bottom: 0.25rem;
+}
+
+.card-description h4:not(:first-child) {
+  margin-top: 0.85rem;
+}
+
+.detail-list {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.detail-list li {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+@supports (interpolate-size: allow-keywords) and
+  selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-disclosure,
+    .history-archive {
+      interpolate-size: allow-keywords;
+    }
+
+    :is(.about-disclosure, .history-archive)::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 240ms var(--motion-ease),
+        content-visibility 240ms allow-discrete;
+    }
+
+    :is(.about-disclosure, .history-archive)[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+.social-media-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.skill,
+.social-media-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #52617a;
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.skill span,
+.social-media-item {
+  font-size: 0.9rem;
+}
+
+.social-media-item:is(:hover, :focus-visible) {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+@media (width < 380px) {
+  .about-section {
+    padding-inline: 16px;
+  }
+
+  .career-milestones {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .career-milestones li {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    border-top: 0;
+    border-inline-start: 2px solid var(--color-secondary);
+    padding: 0.3rem 0.55rem;
+  }
+
+  .career-milestones li span:last-child {
+    grid-column: 2;
+  }
+}
+
+@media (width >= 768px) {
+  .about-hero {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  .about-history {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+}
+
+.about-intro .about-focus {
+  color: var(--color-primary);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 700;
+}
+
+.tech-stack-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-group > p {
+  color: #e0e6f2;
+  line-height: 1.55;
+}
+
+.skill-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tools .skill {
+  min-height: 0;
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.55rem;
+}
+
+.skill-group .about-disclosure {
+  margin-top: 0;
+}
+
+.skill-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-top: auto;
+  align-self: start;
+}
+
+.skill-project span {
+  color: inherit;
+}
+
+@media (width >= 660px) {
+  .tech-stack-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,67 @@
+---
+import type { Experience } from "../../content/site";
+import { safeUrl } from "../../lib/content";
+import RichText from "../../components/RichText.astro";
+import { roleDates } from "./role-dates";
+import TimelineCard from "./TimelineCard.astro";
+
+interface Props {
+  entry: Experience;
+}
+const { entry } = Astro.props;
+const roles = entry.roles?.toSorted(
+  (a, b) => b.startYear - a.startYear || b.startMonth - a.startMonth,
+);
+---
+
+<TimelineCard expandable={entry.details.length > 0} detailsLabel="Role details">
+  <Fragment slot="heading">
+    <div class="company-heading">
+      <div>
+        <h3>
+          {entry.companyUrl ? (
+            <a
+              href={safeUrl(entry.companyUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {entry.company}
+            </a>
+          ) : (
+            entry.company
+          )}
+        </h3>
+        <p class="about-meta">
+          {entry.location}
+          {entry.locationType.toLowerCase() !== entry.location.toLowerCase() &&
+            ` · ${entry.locationType}`}
+        </p>
+      </div>
+      {entry.endYear == null && <span class="career-status">Current</span>}
+    </div>
+    <ol class="company-roles" aria-label={`Roles at ${entry.company}`}>
+      {(roles ?? [entry]).map((role) => (
+        <li>
+          <h4>{role.position}</h4>
+          <p class="about-meta">
+            {roleDates(role)}
+            {"employmentType" in role &&
+              role.employmentType &&
+              ` · ${role.employmentType}`}
+          </p>
+          {"recognition" in role && role.recognition && (
+            <p class="role-recognition">{role.recognition}</p>
+          )}
+        </li>
+      ))}
+    </ol>
+    {entry.highlight && <p class="experience-highlight">{entry.highlight}</p>}
+  </Fragment>
+  <ul class="detail-list">
+    {entry.details.map((detail) => (
+      <li>
+        <RichText text={detail} />
+      </li>
+    ))}
+  </ul>
+</TimelineCard>

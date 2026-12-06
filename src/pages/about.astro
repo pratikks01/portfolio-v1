@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ExperienceCard from "../features/about/ExperienceCard.astro";
+import EducationCard from "../features/about/EducationCard.astro";
+import SkillGroup from "../features/about/SkillGroup.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { profile, experience, education, skillGroups } from "../content/site";
+import { safeUrl } from "../lib/content";
+
+const newestFirst = (
+  a: { startYear: number; startMonth: number },
+  b: { startYear: number; startMonth: number },
+) => b.startYear - a.startYear || b.startMonth - a.startMonth;
+const companies = experience.toSorted(newestFirst);
+const currentCompanies = companies.filter((entry) => entry.endYear == null);
+const featuredCompanies = currentCompanies.length
+  ? currentCompanies
+  : companies.slice(0, 1);
+const earlierCompanies = companies.filter(
+  (entry) => !featuredCompanies.includes(entry),
+);
+const milestones = companies
+  .flatMap((entry) =>
+    (entry.roles ?? [entry]).map((role) => ({
+      ...role,
+      company: entry.company,
+    })),
+  )
+  .sort(newestFirst)
+  .slice(0, 3)
+  .reverse();
+const recentEducation = education.slice(0, 2);
+const earlierEducation = education.slice(2);
+---
+
+<Layout
+  title="About Me ~ Pratik Shastrakar"
+  description="Pratik Shastrakar’s career in production engineering, cloud infrastructure, automation, and observability."
+  canonicalPath="/about"
+  socialImage={profile.profileImage}
+  styles={["about"]}
+>
+  <main class="main-container about-section">
+    <section id="profile" class="about-hero" aria-labelledby="about-title">
+      <div class="about-intro">
+        <div class="page-title">
+          <img src="/assets/images/icons/smile.svg" alt="" />
+          <h1 id="about-title">
+            pratik.<span class="accent">profile</span>
+          </h1>
+        </div>
+        <p class="about-focus">{profile.focus}</p>
+        {profile.about.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <div class="about-links">
+          <a class="hyperlink" href="/projects.html">
+            View projects
+          </a>
+          <a class="hyperlink" href="/photos.html">
+            Browse photography
+          </a>
+          <a class="hyperlink" href={safeUrl(profile.resumeLink)}>
+            View résumé
+          </a>
+        </div>
+      </div>
+      <aside class="profile-panel" aria-label="Profile at a glance">
+        <img
+          src={safeUrl(profile.profileImage)}
+          alt="Illustrated portrait of Pratik Shastrakar by Shantanu Amle"
+          width="144"
+          height="144"
+        />
+        <dl>
+          <div>
+            <dt>Location</dt>
+            <dd>{profile.location}</dd>
+          </div>
+          <div>
+            <dt>Interests</dt>
+            <dd>{profile.hobbies.join(", ")}</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>{profile.languages.join(", ")}</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <div id="education-experience" class="about-history">
+      <section id="experience" aria-labelledby="career-heading">
+        <h2 id="career-heading">Career timeline</h2>
+        {milestones.length > 1 && (
+          <ol class="career-milestones" aria-label="Recent career milestones">
+            {milestones.map((role) => (
+              <li>
+                <span class="milestone-year">{role.startYear}</span>
+                <strong>{role.position}</strong>
+                <span>{role.company}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+        <div id="experience-container" class="career-companies">
+          {featuredCompanies.map((entry) => (
+            <ExperienceCard {entry} />
+          ))}
+        </div>
+        {earlierCompanies.length > 0 && (
+          <details class="history-archive">
+            <summary>
+              Earlier experience <span>({earlierCompanies.length})</span>
+            </summary>
+            <div class="archive-content career-companies">
+              {earlierCompanies.map((entry) => (
+                <ExperienceCard {entry} />
+              ))}
+            </div>
+          </details>
+        )}
+      </section>
+
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div id="education-container" class="education-list">
+          {recentEducation.map((entry) => (
+            <EducationCard {entry} />
+          ))}
+        </div>
+        {earlierEducation.length > 0 && (
+          <details class="history-archive">
+            <summary>
+              Earlier education <span>({earlierEducation.length})</span>
+            </summary>
+            <div class="archive-content education-list">
+              {earlierEducation.map((entry) => (
+                <EducationCard {entry} />
+              ))}
+            </div>
+          </details>
+        )}
+      </section>
+    </div>
+
+    <section id="tech-stack" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Tech stack</h2>
+      <div class="tech-stack-container" id="skills-container">
+        {skillGroups.map((group) => (
+          <SkillGroup {group} />
+        ))}
+      </div>
+    </section>
+
+    <section id="all-social-media" aria-labelledby="social-heading">
+      <h2 id="social-heading">Where to find me</h2>
+      <div class="social-media-list" id="social-media-container">
+        <SocialLinks />
+      </div>
+    </section>
+  </main>
+</Layout>

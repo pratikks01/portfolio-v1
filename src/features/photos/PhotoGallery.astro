@@ -1,0 +1,58 @@
+---
+import type { PhotoSet } from "./gallery";
+import { photoUrl } from "./media";
+import PhotoSetViewer from "./PhotoSetViewer.astro";
+
+interface Props {
+  sets: PhotoSet[];
+}
+const { sets } = Astro.props;
+---
+
+{sets.length === 0 ? (
+  <p class="gallery-empty">No photographs have been published here yet.</p>
+) : (
+  <div class="photo-grid">
+    {sets.map((set, index) => {
+      const cover = set.photos[0];
+      const count = set.photos.length;
+      return (
+        <article class="photo-card">
+          <a
+            class="photo-tile"
+            href={photoUrl(cover.id, "full")}
+            aria-label={
+              count === 1
+                ? `Open photo: ${set.label}`
+                : `Open photo set: ${set.label}, ${count} photos`
+            }
+            data-photo-set={set.id}
+          >
+            <div class="photo-cover">
+              <img
+                src={photoUrl(cover.id, "thumbnail")}
+                alt=""
+                width={cover.width}
+                height={cover.height}
+                loading={index < 3 ? "eager" : "lazy"}
+                decoding="async"
+              />
+              {count > 1 && (
+                <span class="photo-count" aria-hidden="true">
+                  <i class="fa-regular fa-clone" aria-hidden="true"></i> {count}
+                </span>
+              )}
+            </div>
+            <h2>{set.label}</h2>
+          </a>
+          <PhotoSetViewer {set} />
+        </article>
+      );
+    })}
+  </div>
+)}
+
+<script>
+  import { setupPhotoGallery } from "./viewer";
+  setupPhotoGallery();
+</script>

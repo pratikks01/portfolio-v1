@@ -309,6 +309,8 @@ test("the portrait follows a mouse and respects reduced motion", async ({
       ),
     )
     .toBeGreaterThan(0);
+  await expect(image).toHaveCSS("transform", /^matrix3d\(/);
+  await expect(frame).toHaveCSS("--portrait-lift", "22px");
   await page.mouse.move(1, 1);
   await expect(frame).toHaveCSS("--portrait-x", "");
 

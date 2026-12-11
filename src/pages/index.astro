@@ -118,7 +118,9 @@ const featuredCaseStudy = featuredProjects.find(
       cancelAnimationFrame(pendingFrame);
       frame.style.removeProperty("--portrait-x");
       frame.style.removeProperty("--portrait-y");
-      frame.style.removeProperty("--portrait-tilt");
+      frame.style.removeProperty("--portrait-pitch");
+      frame.style.removeProperty("--portrait-yaw");
+      frame.style.removeProperty("--portrait-lift");
     }
 
     frame.addEventListener("pointermove", (event) => {
@@ -137,7 +139,9 @@ const featuredCaseStudy = featuredProjects.find(
         );
         frame.style.setProperty("--portrait-x", `${x * 10}px`);
         frame.style.setProperty("--portrait-y", `${y * 10}px`);
-        frame.style.setProperty("--portrait-tilt", `${x * 3}deg`);
+        frame.style.setProperty("--portrait-pitch", `${y * -16}deg`);
+        frame.style.setProperty("--portrait-yaw", `${x * 16}deg`);
+        frame.style.setProperty("--portrait-lift", "22px");
       });
     });
 

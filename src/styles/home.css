@@ -228,9 +228,26 @@
 }
 
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-portrait {
+    perspective: 580px;
+  }
+
+  .home-portrait::before {
+    transform: translate(
+      calc(var(--portrait-x, 0px) * -0.4),
+      calc(var(--portrait-y, 0px) * -0.4)
+    );
+    transition: transform 240ms var(--motion-ease);
+  }
+
   .home-portrait img {
-    transform: translate(var(--portrait-x, 0px), var(--portrait-y, 0px))
-      rotate(var(--portrait-tilt, 0deg));
-    transition: transform 220ms var(--motion-ease);
+    pointer-events: none;
+    transform: translate3d(
+        var(--portrait-x, 0px),
+        var(--portrait-y, 0px),
+        var(--portrait-lift, 0px)
+      )
+      rotateX(var(--portrait-pitch, 0deg)) rotateY(var(--portrait-yaw, 0deg));
+    transition: transform 240ms var(--motion-ease);
   }
 }

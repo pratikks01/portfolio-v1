@@ -27,6 +27,38 @@ body {
   background-color: var(--color-bg);
 }
 
+@media screen {
+  body {
+    background-image:
+      radial-gradient(circle, rgb(181 203 238 / 21%) 0.85px, transparent 1.3px),
+      radial-gradient(ellipse at top, rgb(117 157 211 / 10%), transparent 70%);
+    background-size:
+      24px 24px,
+      100% 48rem;
+    background-position: center top;
+    background-repeat: repeat, no-repeat;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  body {
+    animation: background-drift 12s linear infinite;
+  }
+
+  @keyframes background-drift {
+    from {
+      background-position:
+        center top,
+        center top;
+    }
+    to {
+      background-position:
+        calc(50% + 24px) 24px,
+        center top;
+    }
+  }
+}
+
 h1,
 h2,
 h3 {

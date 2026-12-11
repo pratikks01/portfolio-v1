@@ -59,12 +59,14 @@ const featuredCaseStudy = featuredProjects.find(
               View EKS case study <span aria-hidden="true">↗</span>
             </a>
           )}
-          <a
-            class="home-button home-button-secondary"
-            href={safeUrl(profile.resumeLink)}
-          >
-            View résumé
-          </a>
+          {profile.showResume && (
+            <a
+              class="home-button home-button-secondary"
+              href={safeUrl(profile.resumeLink)}
+            >
+              View résumé
+            </a>
+          )}
         </div>
         <ul class="home-socials" aria-label="Social links">
           <SocialLinks compact />

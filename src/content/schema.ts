@@ -132,6 +132,7 @@ export const siteSchema = z.object({
     bio: text,
     location: text,
     email: z.email(),
+    showResume: z.boolean().default(false),
     resumeLink: link,
     profileImage: asset,
     workStartMonth: month,

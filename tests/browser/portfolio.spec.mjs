@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import profile from "../../src/content/profile.json" with { type: "json" };
 
 test.beforeEach(async ({ page, baseURL }) => {
   // The static site's critical paths should work even with third-party CDNs blocked.
@@ -19,13 +20,7 @@ test("published pages link to available local pages and assets", async ({
 }) => {
   test.skip(isMobile, "The desktop run checks the same production files.");
 
-  const pages = new Set([
-    "/",
-    "/about.html",
-    "/projects.html",
-    "/photos.html",
-    "/resume.html",
-  ]);
+  const pages = new Set(["/", "/about.html", "/projects.html", "/photos.html"]);
   const assets = new Set();
   for (const path of pages) {
     const response = await page.goto(path);
@@ -54,6 +49,19 @@ test("published pages link to available local pages and assets", async ({
   }
 });
 
+test("résumé visibility controls links and the public route", async ({
+  page,
+}) => {
+  await page.goto("/about.html");
+  await expect(page.locator('a[href="/resume.html"]')).toHaveCount(
+    profile.showResume ? 3 : 0,
+  );
+  for (const path of ["/resume", "/resume.html"]) {
+    const response = await page.request.get(path);
+    expect(response.status()).toBe(profile.showResume ? 200 : 404);
+  }
+});
+
 test("navigation reaches the projects archive without horizontal overflow", async ({
   page,
   isMobile,
@@ -63,9 +71,9 @@ test("navigation reaches the projects archive without horizontal overflow", asyn
   await expect(
     intro.getByText("DevOps & Site Reliability Engineering"),
   ).toBeVisible();
-  await expect(
-    intro.getByRole("link", { name: "View résumé" }),
-  ).toHaveAttribute("href", "/resume.html");
+  await expect(page.locator('a[href="/resume.html"]')).toHaveCount(
+    profile.showResume ? 3 : 0,
+  );
   await expect(
     page.getByRole("link", { name: "View all projects" }),
   ).toHaveAttribute("href", "/projects.html");

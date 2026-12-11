@@ -60,9 +60,11 @@ const earlierEducation = education.slice(2);
           <a class="hyperlink" href="/photos.html">
             Browse photography
           </a>
-          <a class="hyperlink" href={safeUrl(profile.resumeLink)}>
-            View résumé
-          </a>
+          {profile.showResume && (
+            <a class="hyperlink" href={safeUrl(profile.resumeLink)}>
+              View résumé
+            </a>
+          )}
         </div>
       </div>
       <aside class="profile-panel" aria-label="Profile at a glance">

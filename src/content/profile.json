@@ -4,6 +4,7 @@
   "bio": "I work on infrastructure automation, CI/CD, and observability for financial systems.",
   "location": "Mumbai, Maharashtra",
   "email": "pshastrakar4@gmail.com",
+  "showResume": false,
   "resumeLink": "/resume.html",
   "profileImage": "/assets/images/ps.png",
   "workStartMonth": 8,

@@ -49,6 +49,8 @@ To add a company, copy a company entry in `experience.json`. For a promotion or 
 
 Each group in `skills.json` shows its first four tools up front. Add related tools to the end of a group to place them under **More technologies**. Tool icons and case study links are optional. Additional brand icons come from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/16.40.0) and are stored locally under `public/assets/images/icons/`.
 
+Set `showResume` in `src/content/profile.json` to `true` to publish the résumé page and restore its links.
+
 ## Add photographs
 
 Each folder directly inside `src/photos/` is one gallery post. Name it for the set, such as `flamingos-at-seawoods`. Put JPEG, PNG, WebP, or AVIF images inside and number them in the order you want. The first image becomes the cover. An optional UTF-8 `caption.txt` inside the folder applies to the whole set.

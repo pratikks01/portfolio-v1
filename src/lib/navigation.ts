@@ -8,7 +8,9 @@ export const sitePages = [
   { label: "About", href: "/about.html" },
   { label: "Projects", href: "/projects.html" },
   { label: "Photos", href: "/photos.html" },
-  { label: "Resume", href: safeUrl(profile.resumeLink) },
+  ...(profile.showResume
+    ? [{ label: "Resume", href: safeUrl(profile.resumeLink) }]
+    : []),
 ];
 
 export function currentPage(pathname: string, href: string) {

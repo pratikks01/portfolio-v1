@@ -1,11 +1,42 @@
 :root {
-  --color-bg: #1d263b;
-  --color-text: #ffffff;
-  --color-primary: #fdca40;
-  --color-secondary: #7eb77f;
-  --color-accent: #0fa3b1;
+  color-scheme: light dark;
+  --color-bg: light-dark(#faf6ed, #1d263b);
+  --color-text: light-dark(#172a3d, #ffffff);
+  --color-primary: light-dark(#80520e, #fdca40);
+  --color-primary-hover: light-dark(#62400a, #7eb77f);
+  --color-on-primary: light-dark(#fffdf7, #172035);
+  --color-secondary: light-dark(#306150, #7eb77f);
+  --color-accent: light-dark(#176474, #0fa3b1);
+  --color-leaf: light-dark(#2d5c4c, #bde1c3);
+  --color-surface: light-dark(#fffdf7, #242f45);
+  --color-chrome: light-dark(#f2ebdf, #192237);
+  --color-media: light-dark(#e7e8e2, #151e30);
+  --color-subtle: light-dark(#33465a, #e0e6f2);
+  --color-muted: light-dark(#4e5d6f, #c9d3e7);
+  --color-line: light-dark(#d6cbb9, #3e4b62);
+  --color-border: light-dark(#9c8e78, #52617a);
+  --color-border-strong: light-dark(#82745f, #687791);
+  --color-hover: light-dark(#eee5d5, #2a364d);
+  --color-hover-strong: light-dark(#e6d9c2, #34435c);
+  --color-shadow: light-dark(rgb(58 52 40 / 21%), #101624);
+  --color-portrait-glow: light-dark(#d7e5dc, #354861);
+  --color-portrait-ring: light-dark(#809789, #768369);
+  --color-dot: light-dark(rgb(107 86 49 / 22%), rgb(181 203 238 / 21%));
+  --color-glow: light-dark(rgb(215 176 104 / 21%), rgb(117 157 211 / 10%));
+  --color-info: light-dark(#176474, #85d6ff);
+  --color-rose: light-dark(#923150, #ffa2bb);
+  --color-badge: rgb(13 20 34 / 92%);
+  --color-on-badge: #ffffff;
   --motion-duration: 180ms;
   --motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -30,8 +61,8 @@ body {
 @media screen {
   body {
     background-image:
-      radial-gradient(circle, rgb(181 203 238 / 21%) 0.85px, transparent 1.3px),
-      radial-gradient(ellipse at top, rgb(117 157 211 / 10%), transparent 70%);
+      radial-gradient(circle, var(--color-dot) 0.85px, transparent 1.3px),
+      radial-gradient(ellipse at top, var(--color-glow), transparent 70%);
     background-size:
       24px 24px,
       100% 48rem;

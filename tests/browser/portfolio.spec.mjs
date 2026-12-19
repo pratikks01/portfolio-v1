@@ -49,6 +49,33 @@ test("published pages link to available local pages and assets", async ({
   }
 });
 
+test("the theme follows the system and a selection persists across pages", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Dark theme" });
+  const root = page.locator("html");
+  const body = page.locator("body");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  const light = await body.evaluate(
+    (element) => getComputedStyle(element).backgroundColor,
+  );
+
+  await toggle.click();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(body).not.toHaveCSS("background-color", light);
+
+  await page.goto("/projects.html");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await toggle.click();
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(body).toHaveCSS("background-color", light);
+});
+
 test("résumé visibility controls links and the public route", async ({
   page,
 }) => {

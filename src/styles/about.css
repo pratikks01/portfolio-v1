@@ -55,9 +55,9 @@
 .about-card,
 .history-archive {
   min-width: 0;
-  border: 1px solid #52617a;
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: #242f45;
+  background: var(--color-surface);
 }
 
 .profile-panel {
@@ -176,16 +176,16 @@
 
 .about-meta {
   margin-top: 0.25rem;
-  color: #d6deed;
+  color: var(--color-subtle);
   font-size: 0.86rem;
   line-height: 1.45;
 }
 
 .career-status {
   padding: 0.2rem 0.5rem;
-  border: 1px solid #52617a;
+  border: 1px solid var(--color-border);
   border-radius: 0.4rem;
-  color: #bde1c3;
+  color: var(--color-leaf);
   font-size: 0.74rem;
 }
 
@@ -226,12 +226,12 @@
 
 .experience-highlight {
   margin-top: 1rem;
-  color: #bde1c3;
+  color: var(--color-leaf);
 }
 
 .about-disclosure {
   margin-top: 0.8rem;
-  border-top: 1px solid #52617a;
+  border-top: 1px solid var(--color-border);
 }
 
 .about-disclosure summary,
@@ -253,7 +253,7 @@
 }
 
 .history-archive summary span {
-  color: #d6deed;
+  color: var(--color-subtle);
 }
 
 .archive-content {
@@ -319,7 +319,7 @@
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.45rem 0.75rem;
-  border: 1px solid #52617a;
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   overflow-wrap: anywhere;
 }
@@ -385,7 +385,7 @@
 }
 
 .skill-group > p {
-  color: #e0e6f2;
+  color: var(--color-subtle);
   line-height: 1.55;
 }
 

@@ -9,8 +9,8 @@ body {
   font-family: "Fira Code", monospace;
   font-weight: 400;
   font-size: 1em;
-  color: #eff2f1;
-  background-color: #1d263b;
+  color: var(--color-text);
+  background-color: var(--color-bg);
   text-align: center;
 }
 
@@ -31,7 +31,7 @@ a {
 }
 
 .return-home {
-  color: #85d6ff;
+  color: var(--color-info);
   font-style: italic;
 }
 
@@ -40,7 +40,7 @@ a {
 }
 
 .return-home:hover {
-  color: #ffa2bb;
+  color: var(--color-rose);
   transition: all 0.2s ease-out;
 }
 
@@ -57,7 +57,7 @@ a {
   left: 0;
   width: 100%;
   height: 100%;
-  background: #1d263b;
+  background: var(--color-bg);
   clip: rect(0, 900px, 0, 0);
 }
 

@@ -66,6 +66,17 @@ const sheets: (keyof typeof stylesheet)[] = errorPage
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // The CSS uses the system theme when storage is unavailable.
+      }
+    </script>
     <title>{title}</title>
     <meta name="author" content={profile.name} />
     {errorPage && <meta name="robots" content="noindex" />}

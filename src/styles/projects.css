@@ -54,9 +54,9 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #52617a;
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: #242f45;
+  background: var(--color-surface);
 }
 
 .project-card-media {
@@ -67,8 +67,8 @@
   place-items: center;
   overflow: hidden;
   padding: clamp(0.5rem, 1.5vw, 0.9rem);
-  border-bottom: 1px solid #52617a;
-  background: #151e30;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-media);
 }
 
 .project-card-media img {
@@ -99,7 +99,7 @@
 }
 
 .project-card p {
-  color: #e0e6f2;
+  color: var(--color-subtle);
   font-size: 0.95rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -114,9 +114,9 @@
 
 .project-skills li {
   padding: 0.2rem 0.55rem;
-  border: 1px solid #52617a;
+  border: 1px solid var(--color-border);
   border-radius: 0.4rem;
-  color: #bde1c3;
+  color: var(--color-leaf);
   font-size: 0.8rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -130,7 +130,7 @@
   gap: 0.35rem 0.65rem;
   margin-top: auto;
   padding-top: 0.55rem;
-  border-top: 1px solid #52617a;
+  border-top: 1px solid var(--color-border);
 }
 
 .project-external-links {
@@ -168,7 +168,7 @@
 }
 
 .project-external-links a:is(:hover, :focus-visible) {
-  background: #334259;
+  background: var(--color-hover-strong);
 }
 
 .project-actions a:focus-visible {
@@ -205,9 +205,9 @@
   display: flex;
   gap: 0.35rem;
   align-items: center;
-  border: 1px solid #687791;
+  border: 1px solid var(--color-border-strong);
   border-radius: 0.55rem;
-  background: #242f45;
+  background: var(--color-surface);
 }
 
 .project-search-field:focus-within {
@@ -228,7 +228,7 @@
 }
 
 .project-search input::placeholder {
-  color: #c9d3e7;
+  color: var(--color-muted);
 }
 
 .project-search input::-webkit-search-cancel-button {
@@ -248,12 +248,12 @@
 }
 
 .project-search button:is(:hover, :focus-visible) {
-  background: #34435c;
+  background: var(--color-hover-strong);
 }
 
 .project-search-status {
   margin-top: 0.6rem;
-  color: #c9d3e7;
+  color: var(--color-muted);
   font-size: 0.875rem;
 }
 
@@ -263,7 +263,7 @@
 
 .project-search-empty {
   margin-block: 0.5rem 2rem;
-  color: #e0e6f2;
+  color: var(--color-subtle);
 }
 
 .project-card[hidden] {

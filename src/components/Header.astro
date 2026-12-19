@@ -13,6 +13,16 @@ import { currentPage, siteDomain, sitePages, siteUrl } from "../lib/navigation";
     </a>
     <nav class="nav" aria-label="Main navigation">
       <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Dark theme"
+        aria-pressed="false"
+        title="Toggle light and dark theme"
+        hidden
+      >
+        <span aria-hidden="true" data-theme-icon></span>
+      </button>
+      <button
         class="toggle"
         type="button"
         aria-label="Toggle navigation menu"
@@ -69,6 +79,57 @@ import { currentPage, siteDomain, sitePages, siteUrl } from "../lib/navigation";
 </noscript>
 
 <script>
+  const themeToggle =
+    document.querySelector<HTMLButtonElement>(".theme-toggle");
+  if (themeToggle) {
+    const root = document.documentElement;
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+    const themeIcon = themeToggle.querySelector("[data-theme-icon]");
+
+    function updateThemeToggle() {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : systemTheme.matches;
+      themeToggle?.setAttribute("aria-pressed", String(dark));
+      if (themeIcon) themeIcon.textContent = dark ? "☾" : "☀";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const next =
+        themeToggle.getAttribute("aria-pressed") === "true" ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("portfolio-theme", next);
+      } catch {
+        // The current page can still change theme without storage.
+      }
+      updateThemeToggle();
+    });
+
+    function syncStoredTheme() {
+      try {
+        const stored = localStorage.getItem("portfolio-theme");
+        if (stored === "light" || stored === "dark")
+          root.dataset.theme = stored;
+        else delete root.dataset.theme;
+      } catch {
+        // Keep the current page theme if storage is unavailable.
+      }
+      updateThemeToggle();
+    }
+
+    systemTheme.addEventListener("change", updateThemeToggle);
+    window.addEventListener("storage", (event) => {
+      if (event.key === "portfolio-theme" || event.key === null)
+        syncStoredTheme();
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) syncStoredTheme();
+    });
+    updateThemeToggle();
+    themeToggle.hidden = false;
+  }
+
   const toggle = document.querySelector<HTMLButtonElement>(".nav .toggle");
   const menu = document.querySelector<HTMLElement>("#nav-menu");
   const icon = toggle?.querySelector("i");

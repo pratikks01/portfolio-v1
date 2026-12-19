@@ -11,7 +11,7 @@
   gap: 0.9rem 1.5rem;
   margin-bottom: clamp(1rem, 4vw, 2.25rem);
   padding-bottom: 1.3rem;
-  border-bottom: 1px solid #52647f;
+  border-bottom: 1px solid var(--color-border);
   text-align: start;
 }
 
@@ -33,7 +33,7 @@
 .photo-intro {
   max-width: 38rem;
   margin-top: 0.7rem;
-  color: #e0e6f2;
+  color: var(--color-subtle);
   line-height: 1.6;
 }
 
@@ -51,7 +51,7 @@
 
 .gallery-empty {
   padding: 2rem 1rem;
-  border: 1px solid #52647f;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 }
 
@@ -69,9 +69,9 @@
   display: block;
   overflow: hidden;
   height: 100%;
-  border: 1px solid #52647f;
+  border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  background: #242f45;
+  background: var(--color-surface);
   text-align: start;
   transition: border-color var(--motion-duration) var(--motion-ease);
 }
@@ -84,7 +84,7 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  background: #141b2a;
+  background: var(--color-media);
 }
 
 .photo-cover img {
@@ -113,9 +113,14 @@
   gap: 0.3rem;
   padding: 0.25rem 0.45rem;
   border-radius: 0.35rem;
-  background: rgb(13 20 34 / 92%);
+  background: var(--color-badge);
+  color: var(--color-on-badge);
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+.photo-count i {
+  color: inherit;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -140,15 +145,15 @@
   width: min(1060px, calc(100% - 2rem));
   max-width: none;
   max-height: calc(100dvh - 2rem);
-  border: 1px solid #52647f;
+  border: 1px solid var(--color-border);
   border-radius: 0.85rem;
-  background: var(--color-bg);
+  background: var(--color-surface);
   overflow: auto;
   overscroll-behavior: contain;
 }
 
 .photo-dialog::backdrop {
-  background: rgb(8 12 20 / 87%);
+  background: rgb(8 12 20 / 77%);
 }
 
 body:has(.photo-dialog[open]) {
@@ -164,12 +169,12 @@ body:has(.photo-dialog[open]) {
   justify-content: space-between;
   min-height: 52px;
   padding: 0.25rem 0.75rem;
-  border-bottom: 1px solid #3e4e68;
-  background: #192237;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-chrome);
 }
 
 .photo-position {
-  color: #e0e6f2;
+  color: var(--color-subtle);
   font-size: 0.85rem;
 }
 
@@ -182,10 +187,10 @@ body:has(.photo-dialog[open]) {
   min-width: 44px;
   min-height: 44px;
   place-items: center;
-  border: 1px solid #52647f;
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   color: var(--color-primary);
-  background: #192237;
+  background: var(--color-chrome);
   cursor: pointer;
 }
 
@@ -194,7 +199,7 @@ body:has(.photo-dialog[open]) {
 }
 
 .photo-dialog button[aria-disabled="true"] {
-  color: #a2adc2;
+  color: var(--color-muted);
   cursor: default;
 }
 
@@ -210,7 +215,7 @@ body:has(.photo-dialog[open]) {
 
 .photo-stage {
   min-width: 0;
-  background: #101624;
+  background: var(--color-media);
 }
 
 .photo-view {
@@ -238,7 +243,7 @@ body:has(.photo-dialog[open]) {
   justify-content: center;
   gap: 0.8rem;
   padding: 0.55rem;
-  border-top: 1px solid #3e4e68;
+  border-top: 1px solid var(--color-line);
 }
 
 .photo-info {
@@ -255,7 +260,7 @@ body:has(.photo-dialog[open]) {
 
 .photo-published {
   margin: 0 0 0.75rem;
-  color: #bac7dd;
+  color: var(--color-muted);
   font-size: 0.875rem;
 }
 

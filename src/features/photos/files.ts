@@ -43,6 +43,7 @@ export async function getPhotoSources(folder = photoFolder) {
     id: file.id,
     name: file.name,
     captionPath: join(folder, `${file.name}.txt`),
+    metadataPath: undefined,
     isFolder: false,
     files: [file],
   }));
@@ -52,6 +53,7 @@ export async function getPhotoSources(folder = photoFolder) {
       id: stableId(`${name}/`),
       name,
       captionPath: join(folder, name, "caption.txt"),
+      metadataPath: join(folder, name, "post.json"),
       isFolder: true,
       files: (await scan(folder, name)).files,
     })),
@@ -71,4 +73,33 @@ export async function getCaption(path: string) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     return "";
   }
+}
+
+export async function getPostMetadata(path: string) {
+  const content = await getCaption(path);
+  if (!content) return undefined;
+  const metadata: unknown = JSON.parse(content);
+  if (
+    !metadata ||
+    typeof metadata !== "object" ||
+    !("title" in metadata) ||
+    typeof metadata.title !== "string" ||
+    !metadata.title.trim() ||
+    !("caption" in metadata) ||
+    typeof metadata.caption !== "string" ||
+    !("publishedAt" in metadata) ||
+    typeof metadata.publishedAt !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(metadata.publishedAt) ||
+    !Number.isFinite(Date.parse(metadata.publishedAt)) ||
+    !new Date(metadata.publishedAt)
+      .toISOString()
+      .startsWith(metadata.publishedAt.slice(0, 19))
+  ) {
+    throw new Error(`Invalid photo post metadata: ${path}`);
+  }
+  return {
+    title: metadata.title.trim(),
+    caption: metadata.caption.trim(),
+    publishedAt: metadata.publishedAt,
+  };
 }

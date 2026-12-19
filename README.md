@@ -53,6 +53,27 @@ Set `showResume` in `src/content/profile.json` to `true` to publish the résumé
 
 ## Add photographs
 
+### Use the local import command
+
+1. Save your caption in a UTF-8 text file. Keep the original photos and the text file wherever you normally store them.
+2. From the repository root, run `npm ci` once to install dependencies. For each new post, run the command below with your own title, caption file, and photo paths.
+
+```sh
+npm run photos:add -- flamingos-at-seawoods \
+  --title "Flamingos at Seawoods" \
+  --caption "$HOME/Pictures/Flamingos/caption.txt" \
+  "$HOME/Pictures/Flamingos/cover.jpg" \
+  "$HOME/Pictures/Flamingos/in-flight.jpg"
+```
+
+Pass the photos in the order you want them displayed. The first becomes the cover. Pass one photo for a single-image post. The command uses the current time as the posting date. To backdate the post, add `--posted-at 2026-06-06T09:30:26Z` after the title or caption option.
+
+The command creates `src/photos/flamingos-at-seawoods/` with numbered WebP images and a `post.json` file. It resizes images to at most 1,920 px on the longest side and carries over the capture date, camera, lens, and exposure information when present. Location metadata and camera or lens serial numbers are removed. To edit the title, caption, or posting date later, open that folder’s `post.json`. To reorder the carousel, rename the numbered files.
+
+3. Run `npm run build && npm run preview` and open `/photos.html` on the local preview URL. Once the post looks right, commit its folder on a branch and open a pull request into `main`. The site publishes the gallery after the PR is merged.
+
+### Create the folder by hand
+
 Each folder directly inside `src/photos/` is one gallery post. Name it for the set, such as `flamingos-at-seawoods`. Put JPEG, PNG, WebP, or AVIF images inside and number them in the order you want. The first image becomes the cover. An optional UTF-8 `caption.txt` inside the folder applies to the whole set.
 
 ```text
@@ -68,7 +89,19 @@ src/photos/
 
 Images directly in `src/photos/` still appear as single-photo posts. To add a caption there, use a sidecar named after the full filename plus `.txt`. A single photo without a sidecar uses its embedded EXIF description when present.
 
-Sets are sorted by their most recent capture date, with undated sets sorted by name after dated sets. The lightbox reads each image’s capture date, camera, lens, focal length, aperture, shutter speed, and ISO when present. The build publishes metadata-stripped WebP copies, and any original you commit to a public Git repository is visible there. Rebuild and redeploy after editing the folder.
+To set a title and posting date by hand, put this `post.json` in the same folder as your numbered photos. It supplies the caption when present.
+
+```json
+{
+  "title": "Flamingos at Seawoods",
+  "caption": "Thousands of flamingos gather in the wetlands.\n\n#birdphotography",
+  "publishedAt": "2026-06-06T09:30:26Z"
+}
+```
+
+Imported Instagram posts live in `src/photos/instagram-<shortcode>/`, with numbered WebP images and a `post.json` file containing `title`, `caption`, and `publishedAt`. Use a UTC timestamp such as `2026-06-06T09:30:26Z`. The post date is displayed as **Posted** and takes priority when sorting. For other sets, the gallery sorts by the most recent capture date, and undated sets follow alphabetically.
+
+The lightbox reads each image’s capture date, camera, lens, focal length, aperture, shutter speed, and ISO when present. Instagram images may lack those fields. The build publishes metadata-stripped WebP copies, and any original you commit to a public Git repository is visible there. Rebuild and redeploy after editing the folder.
 
 ## Build and deploy
 

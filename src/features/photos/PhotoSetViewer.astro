@@ -7,6 +7,12 @@ interface Props {
 }
 const { set } = Astro.props;
 const multiple = set.photos.length > 1;
+const publishedDate = set.publishedAt
+  ? new Intl.DateTimeFormat("en-IN", {
+      dateStyle: "long",
+      timeZone: "UTC",
+    }).format(new Date(set.publishedAt))
+  : undefined;
 ---
 
 <dialog
@@ -52,6 +58,11 @@ const multiple = set.photos.length > 1;
     </div>
     <div class="photo-info">
       <h2 id={`photo-title-${set.id}`}>{set.label}</h2>
+      {publishedDate && (
+        <p class="photo-published">
+          Posted <time datetime={set.publishedAt}>{publishedDate}</time>
+        </p>
+      )}
       {set.caption && <p class="photo-caption">{set.caption}</p>}
       {set.photos.map((photo, index) => (
         <div data-photo-details hidden={index !== 0}>

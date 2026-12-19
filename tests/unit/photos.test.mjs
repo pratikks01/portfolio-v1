@@ -102,4 +102,17 @@ test("photo sets use natural filename order and keep identical filenames distinc
     ),
     ["01.jpg", "02.JPG", "10.jpg"],
   );
+
+  const metadata = {
+    title: "Birdwatching",
+    caption: "A morning in the wetlands.\n\n#birdphotography",
+    publishedAt: "2026-06-06T09:30:26Z",
+  };
+  await writeFile(join(second, "post.json"), JSON.stringify(metadata));
+  const [imported] = await getPhotoSets(root);
+  assert.equal(imported.label, metadata.title);
+  assert.equal(imported.caption, metadata.caption);
+  assert.equal(imported.publishedAt, metadata.publishedAt);
+  assert.equal(imported.photos[0].date, "");
+  assert.deepEqual(imported.photos[0].details, []);
 });

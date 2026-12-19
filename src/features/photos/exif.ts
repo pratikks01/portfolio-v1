@@ -22,7 +22,10 @@ function positive(value: unknown) {
     : undefined;
 }
 
-async function getExif(buffer: Buffer | undefined, filename: string) {
+export async function getExif(
+  buffer: Buffer | undefined,
+  filename: string,
+): Promise<Record<string, unknown>> {
   if (!buffer) return {};
   // A JPEG APP1 block starts with a marker before the TIFF header.
   const tiff =
@@ -58,7 +61,7 @@ export async function readPhotoExif(
   buffer: Buffer | undefined,
   filename: string,
 ) {
-  const exif: Record<string, unknown> = await getExif(buffer, filename);
+  const exif = await getExif(buffer, filename);
   const date = captureDate(exif.DateTimeOriginal);
   const make = text(exif.Make);
   const model = text(exif.Model);

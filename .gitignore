@@ -33,3 +33,6 @@ dist/
 # Browser test output
 /playwright-report/
 /test-results/
+
+# Incomplete photo imports
+/src/photos/.photo-import-*/

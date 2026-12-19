@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "photos:add": "node scripts/add-photo-post.mjs",
     "check": "astro check",
     "test": "node --test tests/unit/*.test.mjs",
     "test:browser": "playwright test",

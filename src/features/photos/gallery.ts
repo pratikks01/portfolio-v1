@@ -1,7 +1,12 @@
 import { basename, extname } from "node:path";
 import sharp from "sharp";
 import { readPhotoExif } from "./exif.ts";
-import { getCaption, getPhotoSources, photoFolder } from "./files.ts";
+import {
+  getCaption,
+  getPhotoSources,
+  getPostMetadata,
+  photoFolder,
+} from "./files.ts";
 
 function photoLabel(name: string) {
   const label = name.replace(/[-_]+/g, " ").trim();
@@ -11,10 +16,13 @@ function photoLabel(name: string) {
 export async function getPhotoSets(folder = photoFolder) {
   const sets = [];
   for (const source of await getPhotoSources(folder)) {
+    const metadata = source.metadataPath
+      ? await getPostMetadata(source.metadataPath)
+      : undefined;
     const stem = source.isFolder
       ? source.name
       : basename(source.name, extname(source.name));
-    const label = photoLabel(stem) || "Untitled";
+    const label = metadata?.title ?? (photoLabel(stem) || "Untitled");
     const photos = [];
 
     for (const [index, file] of source.files.entries()) {
@@ -40,13 +48,23 @@ export async function getPhotoSets(folder = photoFolder) {
     }
 
     const caption =
-      (await getCaption(source.captionPath)) ||
-      (source.isFolder ? "" : photos[0].description);
-    const date = photos.reduce(
-      (latest, photo) => (photo.date > latest ? photo.date : latest),
-      "",
-    );
-    sets.push({ id: source.id, label, caption, date, photos });
+      metadata?.caption ??
+      ((await getCaption(source.captionPath)) ||
+        (source.isFolder ? "" : photos[0].description));
+    const date =
+      metadata?.publishedAt ??
+      photos.reduce(
+        (latest, photo) => (photo.date > latest ? photo.date : latest),
+        "",
+      );
+    sets.push({
+      id: source.id,
+      label,
+      caption,
+      date,
+      publishedAt: metadata?.publishedAt,
+      photos,
+    });
   }
 
   return sets.sort(
